@@ -20,37 +20,17 @@
   .tb:hover{background:rgba(217,184,103,.12)}
   .tb.main{background:var(--brand);border-color:var(--brand);color:#fff}.tb.main:hover{background:var(--brand-ink)}
 
-  .poster{position:relative;width:min(794px,100% - 32px);aspect-ratio:210/297;margin:22px auto 48px;overflow:hidden;isolation:isolate;background:#0d1116;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  .poster .bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(10,13,17,.55) 0%,rgba(10,13,17,.78) 45%,rgba(10,13,17,.96) 100%),url(assets/img/welcome-2.jpg) center top/cover}
-  .poster .fr{position:absolute;inset:4.2%;border:1px solid rgba(217,184,103,.45);z-index:-1;pointer-events:none}
-  .poster .fr i{position:absolute;width:6%;aspect-ratio:1;border:2px solid var(--gold-2)}
-  .poster .fr i:nth-child(1){top:-2px;left:-2px;border-width:2px 0 0 2px}.poster .fr i:nth-child(2){top:-2px;right:-2px;border-width:2px 2px 0 0}
-  .poster .fr i:nth-child(3){bottom:-2px;left:-2px;border-width:0 0 2px 2px}.poster .fr i:nth-child(4){bottom:-2px;right:-2px;border-width:0 2px 2px 0}
-  .in{position:absolute;inset:4.2%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7% 8% 5%}
-  .lg{background:#fff;padding:2.2% 4%;box-shadow:0 14px 40px rgba(0,0,0,.45)}
-  .lg img{height:clamp(30px,6.5vw,58px);display:block}
-  .kick{margin-top:5.5%;font-family:var(--font-en);font-size:clamp(.5rem,1.3vw,.72rem);letter-spacing:.45em;text-transform:uppercase;color:var(--gold-2);direction:ltr}
-  .tg{font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,7.4vw,4.4rem);line-height:1;margin-top:2.5%;direction:ltr}
-  .tg span{font-style:italic;color:var(--gold-2)}
-  .rule{width:18%;height:1px;background:var(--gold-2);margin:4% auto 3.5%}
-  .ar{font-size:clamp(1.05rem,3.4vw,2rem);font-weight:700;line-height:1.35}
-  .sub{margin-top:1.6%;font-size:clamp(.7rem,1.8vw,1rem);color:#cfd5dc}
-  .qr-wrap{margin-top:auto;display:flex;align-items:center;gap:6%;width:100%;justify-content:center}
-  .qr-card{background:#fff;padding:2.4%;border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(217,184,103,.18),0 20px 50px rgba(0,0,0,.5);width:38%;flex:none}
-  .qr-card canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
-  .psteps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,2.2vw,18px);text-align:start;flex:1;max-width:44%}
-  .psteps li{display:flex;gap:4%;align-items:flex-start;font-size:clamp(.62rem,1.6vw,.92rem);color:#cfd5dc;line-height:1.5}
-  .psteps b{flex:none;font-family:var(--font-display);font-size:clamp(1.2rem,3vw,2rem);line-height:.9;color:var(--gold-2);font-weight:500;min-width:1.4em;direction:ltr}
-  .psteps h3{margin:0 0 2px;color:#fff;font-size:clamp(.72rem,1.9vw,1.08rem)}
-  .scan{margin-top:3.2%;font-family:var(--font-en);font-size:clamp(.5rem,1.25vw,.7rem);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);direction:ltr}
-  .foot{margin-top:3.2%;width:100%;border-top:1px solid rgba(217,184,103,.3);padding-top:2.6%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--font-en);font-size:clamp(.5rem,1.25vw,.72rem);letter-spacing:.08em;color:#aeb7c0;direction:ltr}
-  @media (max-width:560px){.qr-wrap{flex-direction:column;gap:14px}.qr-card{width:62%}.psteps{max-width:none;width:100%}.poster{aspect-ratio:auto}.in{position:relative;inset:auto;padding:12% 8% 8%}.poster .fr{inset:3%}}
+  .poster-wrap{position:relative;width:min(760px,100% - 32px);margin:22px auto 48px;aspect-ratio:2480/3508;background:#0d1116;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .poster-wrap img{display:block;width:100%;height:100%}
+  .ploading[hidden]{display:none}
+  .ploading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-en);letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--gold-2)}
   @media print{
     @page{size:A4;margin:0}
-    body{background:#fff}
+    html,body{background:#0d1116;margin:0}
     .tools,.toast{display:none!important}
-    .poster{width:210mm;height:297mm;margin:0;box-shadow:none;aspect-ratio:auto}
-    .poster,.poster *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .poster-wrap{width:210mm;height:297mm;margin:0;box-shadow:none;aspect-ratio:auto}
+    .poster-wrap img{width:210mm;height:297mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -58,6 +38,7 @@
 <div class="tools">
   <div class="url"><input id="url" aria-label="رابط التسجيل"><button class="tb" id="copy">نسخ</button></div>
   <div class="acts">
+    <button class="tb" id="dlPoster">تحميل البوستر (جودة طباعة)</button>
     <button class="tb" id="dlQr">تحميل QR</button>
     <button class="tb" id="dlCard">صورة للواتساب</button>
     <a class="tb" id="waShare" target="_blank" rel="noopener">إرسال واتساب</a>
@@ -65,28 +46,7 @@
   </div>
 </div>
 
-<div class="poster" id="poster">
-  <div class="bg" aria-hidden="true"></div>
-  <div class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="in">
-    <div class="lg"><img id="logo" alt="UGEI"></div>
-    <div class="kick">Contractors &amp; Suppliers Portal</div>
-    <div class="tg"><span>Investing</span> in Trust</div>
-    <div class="rule"></div>
-    <div class="ar">تسجيل المقاولين والموردين</div>
-    <div class="sub">تشطيبات · ديكور · ألوميتال · كهروميكانيكال · توريدات</div>
-    <div class="qr-wrap">
-      <div class="qr-card"><canvas id="qr"></canvas></div>
-      <ol class="psteps">
-        <li><b>01</b><div><h3>امسح الكود</h3>بكاميرا المحمول لفتح بوابة التسجيل.</div></li>
-        <li><b>02</b><div><h3>سجّل بيانات شركتك</h3>التصنيف وسابقة الأعمال والسجل التجاري والبطاقة الضريبية.</div></li>
-        <li><b>03</b><div><h3>المراجعة والتأهيل</h3>تراجع إدارة التعاقدات الطلب وتتواصل عند وجود مشروع مناسب.</div></li>
-      </ol>
-    </div>
-    <div class="scan">Scan to Register</div>
-    <div class="foot"><span id="fName"></span><span id="fContact"></span></div>
-  </div>
-</div>
+<div class="poster-wrap"><img id="posterImg" alt="UGEI Contractors & Suppliers Registration poster"><div class="ploading" id="ploading">Preparing poster…</div></div>
 <div class="toast" id="toast"></div>
 
 <script src="assets/config.js?v=11"></script>
@@ -96,9 +56,6 @@
   const C = window.APP_CONFIG, co = C.company;
   const $ = (s) => document.querySelector(s);
   const defUrl = C.PUBLIC_URL || location.href.replace(/qr\.html.*$/, "");
-  $("#logo").src = co.logo;
-  $("#fName").textContent = co.nameEn;
-  $("#fContact").textContent = co.phone + "   ·   " + co.email;
   $("#url").value = defUrl;
   const cur = () => $("#url").value.trim() || defUrl;
 
@@ -113,7 +70,7 @@
     return canvas;
   }
   function render() {
-    drawQR($("#qr"), cur(), 900, 1);
+    schedulePoster();
     const msg = "Dear Partners,\nYou can register your company as a contractor or supplier with " + co.short + " through the link below:\n" + cur() + "\n\nيمكنكم تسجيل بيانات شركتكم كمقاول أو مورد لدى " + co.short + " من خلال الرابط أعلاه.";
     $("#waShare").href = "https://wa.me/?text=" + encodeURIComponent(msg);
   }
@@ -124,11 +81,106 @@
   const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
   $("#dlQr").onclick = () => save(drawQR(document.createElement("canvas"), cur(), 1200, 3), "UGEI_Vendor_QR.png");
 
+
+  /* ---------- A4 luxury poster @300dpi ---------- */
+  const SER = '"Cormorant Garamond", Georgia, serif', EN = 'Montserrat, Arial, sans-serif';
+  const TRADES = ["Flooring", "Cladding", "Wooden Works", "Gypsum & Ceilings", "Partitions", "Aluminium & Glass", "Marble", "Painting", "MEP", "Lighting", "Furniture", "Metal Works"];
+  async function fontsReady() {
+    try { await Promise.all(['italic 500 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"', '600 40px Montserrat', '500 40px Montserrat', '700 40px Montserrat'].map((f) => document.fonts.load(f))); await document.fonts.ready; } catch (e) {}
+  }
+  function spaced(x, text, cx, y, sp) { // centered letter-spaced text
+    const chars = [...text]; let w = 0; chars.forEach((c) => (w += x.measureText(c).width + sp)); w -= sp;
+    let px = cx - w / 2; x.textAlign = "left";
+    chars.forEach((c) => { x.fillText(c, px, y); px += x.measureText(c).width + sp; });
+    x.textAlign = "center"; return w;
+  }
+  function diamond(x, cx, cy, r, fill) { x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx + r, cy); x.lineTo(cx, cy + r); x.lineTo(cx - r, cy); x.closePath(); x.fillStyle = fill; x.fill(); }
+  function goldGrad(x, x0, x1) { const g = x.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#b8913a"); g.addColorStop(.45, "#f1dc9b"); g.addColorStop(.6, "#d9b867"); g.addColorStop(1, "#a8812c"); return g; }
+  async function drawPoster() {
+    await fontsReady();
+    const W = 2480, H = 3508, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "center";
+    x.fillStyle = "#0b0e12"; x.fillRect(0, 0, W, H);
+    try {
+      const bg = await load("assets/img/welcome-1.jpg");
+      const s = Math.max(W / bg.width, (H * .62) / bg.height), bw = bg.width * s, bh = bg.height * s;
+      x.drawImage(bg, (W - bw) / 2, 0, bw, bh);
+    } catch (e) {}
+    let g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(11,14,18,.72)"); g.addColorStop(.30, "rgba(11,14,18,.62)"); g.addColorStop(.52, "rgba(11,14,18,.93)"); g.addColorStop(.62, "#0b0e12"); g.addColorStop(1, "#0b0e12");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createRadialGradient(W / 2, H * .5, H * .2, W / 2, H * .5, H * .75); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.45)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // double frame
+    const gold = goldGrad(x, 0, W);
+    x.strokeStyle = gold; x.lineWidth = 5; x.strokeRect(110, 110, W - 220, H - 220);
+    x.strokeStyle = "rgba(217,184,103,.45)"; x.lineWidth = 2; x.strokeRect(140, 140, W - 280, H - 280);
+    [[110, 110], [W - 110, 110], [110, H - 110], [W - 110, H - 110]].forEach(([a, b]) => diamond(x, a, b, 22, "#d9b867"));
+    // logo plate
+    try {
+      const lg = await load(co.logo); const h = 190, w = lg.width * (h / lg.height);
+      x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 60; x.shadowOffsetY = 20;
+      x.fillStyle = "#fff"; x.fillRect((W - w) / 2 - 70, 300, w + 140, h + 80);
+      x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
+      x.drawImage(lg, (W - w) / 2, 340, w, h);
+    } catch (e) {}
+    x.fillStyle = "#d9b867"; x.font = "600 46px " + EN; spaced(x, "FIT-OUT DIVISION", W / 2, 710, 26);
+    // tagline
+    x.font = "italic 500 300px " + SER; const t1 = "Investing"; const w1 = x.measureText(t1).width;
+    x.font = "500 300px " + SER; const t2 = " in Trust"; const w2 = x.measureText(t2).width;
+    const sx = (W - w1 - w2) / 2; x.textAlign = "left";
+    x.font = "italic 500 300px " + SER; x.fillStyle = goldGrad(x, sx, sx + w1); x.fillText(t1, sx, 1000);
+    x.font = "500 300px " + SER; x.fillStyle = "#fff"; x.fillText(t2, sx + w1, 1000);
+    x.textAlign = "center";
+    // ornament
+    x.fillStyle = gold; x.fillRect(W / 2 - 330, 1098, 260, 3); x.fillRect(W / 2 + 70, 1098, 260, 3); diamond(x, W / 2, 1099, 18, "#d9b867");
+    x.fillStyle = "#fff"; x.font = "500 150px " + SER; x.fillText("Contractors & Suppliers", W / 2, 1290);
+    x.font = "italic 500 112px " + SER; x.fillStyle = "#e8d7a6"; x.fillText("Registration Portal", W / 2, 1410);
+    // trades
+    x.font = "600 38px " + EN; x.fillStyle = "#cfd5dc";
+    const rows = [TRADES.slice(0, 4), TRADES.slice(4, 8), TRADES.slice(8)];
+    rows.forEach((row, ri) => {
+      const y = 1540 + ri * 72, sp = 8, gap = 64;
+      const ws = row.map((t) => { let w = 0; [...t.toUpperCase()].forEach((c) => (w += x.measureText(c).width + sp)); return w - sp; });
+      const total = ws.reduce((a, b) => a + b, 0) + gap * (row.length - 1);
+      let px = (W - total) / 2;
+      row.forEach((t, i) => { spaced(x, t.toUpperCase(), px + ws[i] / 2, y, sp); px += ws[i]; if (i < row.length - 1) { diamond(x, px + gap / 2, y - 14, 9, "#d9b867"); x.fillStyle = "#cfd5dc"; } px += gap; });
+    });
+    // QR card
+    const Q = 940, qx = (W - Q) / 2, qy = 1810;
+    x.shadowColor = "rgba(217,184,103,.35)"; x.shadowBlur = 90;
+    x.fillStyle = gold; x.fillRect(qx - 34, qy - 34, Q + 68, Q + 68);
+    x.shadowColor = "transparent"; x.shadowBlur = 0;
+    x.fillStyle = "#fff"; x.fillRect(qx - 24, qy - 24, Q + 48, Q + 48);
+    x.drawImage(drawQR(document.createElement("canvas"), cur(), Q, 2), qx, qy, Q, Q);
+    x.fillStyle = "#d9b867"; x.font = "600 50px " + EN; spaced(x, "SCAN TO REGISTER", W / 2, 2895, 28);
+    // steps
+    const steps = [["01", "Scan", "Use your phone camera"], ["02", "Register", "Trades, projects & documents"], ["03", "Get Qualified", "Reviewed by our Contracts team"]];
+    const colW = (W - 420) / 3;
+    steps.forEach((st, i) => {
+      const cx = 210 + colW * i + colW / 2;
+      x.fillStyle = goldGrad(x, cx - 60, cx + 60); x.font = "italic 500 120px " + SER; x.fillText(st[0], cx, 3070);
+      x.fillStyle = "#fff"; x.font = "700 44px " + EN; x.fillText(st[1].toUpperCase(), cx, 3135);
+      x.fillStyle = "#aeb7c0"; x.font = "500 32px " + EN; x.fillText(st[2], cx, 3185);
+      if (i) { x.fillStyle = "rgba(217,184,103,.35)"; x.fillRect(210 + colW * i, 3000, 2, 200); }
+    });
+    // footer
+    
+    x.fillStyle = "rgba(217,184,103,.4)"; x.fillRect(360, 3250, W - 720, 2);
+    x.fillStyle = "#8f99a4"; x.font = "500 30px " + EN; spaced(x, (co.nameEn + "   ·   " + co.phone + "   ·   " + co.email).toUpperCase(), W / 2, 3320, 4);
+    return cv;
+  }
+
+  var posterCanvas = null, pTimer = null, pBusy = false;
+  function schedulePoster() { clearTimeout(pTimer); pTimer = setTimeout(async () => {
+    if (pBusy) return schedulePoster(); pBusy = true;
+    try { posterCanvas = await drawPoster(); $("#posterImg").src = posterCanvas.toDataURL("image/jpeg", .92); $("#ploading").hidden = true; } catch (e) { console.error(e); }
+    pBusy = false; }, 250); }
+  $("#dlPoster").onclick = async () => { const cv = posterCanvas || await drawPoster(); save(cv, "UGEI_Contractors_Poster_A4.png"); };
   $("#dlCard").onclick = async () => {
     try { await document.fonts.ready; } catch (e) {}
     const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const x = cv.getContext("2d");
-    const SER = '"Cormorant Garamond", Georgia, serif', EN = 'Montserrat, Arial, sans-serif', AR = '"IBM Plex Sans Arabic", Tahoma, sans-serif';
+    await fontsReady();
     x.fillStyle = "#0d1116"; x.fillRect(0, 0, W, H);
     try {
       const bg = await load("assets/img/welcome-2.jpg");
@@ -159,9 +211,8 @@
     x.font = "500 104px " + SER; x.fillStyle = "#fff"; x.fillText(t2, sx0 + w1, 400);
     x.textAlign = "center";
     x.fillStyle = "#d9b867"; x.fillRect(W / 2 - 80, 440, 160, 2);
-    x.direction = "rtl"; x.fillStyle = "#fff"; x.font = "700 48px " + AR; x.fillText("تسجيل المقاولين والموردين", W / 2, 520);
-    x.fillStyle = "#cfd5dc"; x.font = "400 24px " + AR; x.fillText("تشطيبات · ديكور · ألوميتال · كهروميكانيكال · توريدات", W / 2, 566);
-    x.direction = "ltr";
+    x.fillStyle = "#fff"; x.font = "500 64px " + SER; x.fillText("Contractors & Suppliers Registration", W / 2, 525);
+    x.fillStyle = "#cfd5dc"; x.font = "600 17px " + EN; x.letterSpacing = "3px"; x.fillText("FLOORING · CLADDING · WOODEN WORKS · GYPSUM · MEP · LIGHTING", W / 2, 578); x.letterSpacing = "0px";
     // qr
     const q = drawQR(document.createElement("canvas"), cur(), 460, 2);
     const qx = (W - 460) / 2, qy = 640;
