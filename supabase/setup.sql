@@ -6,7 +6,7 @@
 
 -- 1) أعضاء فريق التعاقدات المسموح لهم يدخلوا لوحة التحكم
 create table if not exists public.admins (
-  email      text primary key,
+  email      text primary key check (lower(email) like '%@ugei.com.eg'),
   name       text,
   created_at timestamptz not null default now()
 );
@@ -14,10 +14,12 @@ alter table public.admins enable row level security;
 
 create or replace function public.is_admin()
 returns boolean language sql stable security definer set search_path = public as $$
-  select exists (
-    select 1 from public.admins
-    where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
-  );
+  -- لازم الإيميل يكون على دومين الشركة، ومتضاف في جدول admins
+  select lower(coalesce(auth.jwt() ->> 'email', '')) like '%@ugei.com.eg'
+     and exists (
+       select 1 from public.admins
+       where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+     );
 $$;
 
 drop policy if exists "admins read admins" on public.admins;
@@ -234,7 +236,5 @@ create policy "vendor docs admin delete" on storage.objects for delete to authen
 --    وبعدها اعمل لكل واحد User من Authentication > Users > Add user
 -- =========================================================
 -- insert into public.admins (email, name) values
---   ('hossam@company.com', 'Hossam Zayed'),
---   ('hoda@company.com',   'Hoda'),
---   ('alaa@company.com',   'Alaa')
+--   ('hossam.eldeen@ugei.com.eg', 'Hossam Zayed')
 -- on conflict (email) do nothing;
