@@ -355,7 +355,43 @@
     $$("#tabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
     $("#tab-list").hidden = t !== "list";
     $("#tab-coverage").hidden = t !== "coverage";
+    $("#tab-team").hidden = t !== "team";
+    if (t === "team") loadTeam();
   }
+
+  /* ---------------- team ---------------- */
+  let team = DEMO ? [{ email: "hossam.eldeen@ugei.com.eg", name: "Hossam Zayed", created_at: new Date().toISOString() }] : [];
+  async function loadTeam() {
+    if (!DEMO) {
+      const { data, error } = await sb.from("admins").select("*").order("created_at");
+      if (error) { toast("مقدرتش أحمّل الفريق"); return; }
+      team = data;
+    }
+    const me = (user && user.email || "").toLowerCase();
+    $("#teamRows").innerHTML = team.map((a) => `<tr><td class="ltr">${esc(a.email)}</td><td>${esc(a.name || "")}</td><td>${fmtDate(a.created_at)}</td>
+      <td>${a.email.toLowerCase() === me ? '<span style="color:var(--muted);font-size:.8rem">إنت</span>' : `<button class="btn btn-ghost btn-sm" data-del="${esc(a.email)}">حذف</button>`}</td></tr>`).join("");
+    $$("[data-del]").forEach((b) => (b.onclick = async () => {
+      if (!window.confirm || !confirm("حذف " + b.dataset.del + " من الفريق؟")) return;
+      if (DEMO) { team = team.filter((x) => x.email !== b.dataset.del); return loadTeam(); }
+      const { error } = await sb.from("admins").delete().eq("email", b.dataset.del);
+      if (error) return toast("محصلش حذف: " + error.message);
+      toast("اتشال من الفريق"); loadTeam();
+    }));
+  }
+  $("#teamForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("#tEmail").value.trim().toLowerCase(), name = $("#tName").value.trim();
+    const err = $("#teamErr"); err.hidden = true;
+    if (!allowed(email)) { err.innerHTML = 'الإيميل لازم يكون على <bdi dir="ltr">@' + esc(DOMAIN) + "</bdi>"; err.hidden = false; return; }
+    if (DEMO) team.push({ email, name, created_at: new Date().toISOString() });
+    else {
+      const { error } = await sb.from("admins").insert({ email, name: name || null });
+      if (error) { err.textContent = /duplicate/i.test(error.message) ? "الإيميل ده موجود بالفعل في الفريق." : "محصلش إضافة: " + error.message; err.hidden = false; return; }
+    }
+    $("#tEmail").value = ""; $("#tName").value = "";
+    toast("اتضاف للفريق. فاضل يتعمله حساب بكلمة مرور.");
+    loadTeam();
+  });
   $$("#tabs button[data-tab]").forEach((b) => { if (b.dataset.tab !== "qr") b.onclick = () => switchTab(b.dataset.tab); });
 
   /* ---------------- export ---------------- */
