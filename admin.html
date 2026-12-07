@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   body{background:var(--bg)}
@@ -110,8 +110,10 @@
     <form id="loginForm">
       <div class="alert alert-err" id="loginErr" hidden></div>
       <div class="field"><label for="lEmail">البريد الإلكتروني للشركة</label><input id="lEmail" type="email" autocomplete="username" placeholder="name@ugei.com.eg" required></div>
-      <div class="field"><label for="lPass">كلمة المرور</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="lPass">كلمة المرور</label><input id="lPass" type="password" autocomplete="current-password" minlength="6" required></div>
+      <div class="field" id="pass2Wrap" hidden><label for="lPass2">تأكيد كلمة المرور</label><input id="lPass2" type="password" autocomplete="new-password" minlength="8"></div>
       <button class="btn btn-primary" style="width:100%" id="loginBtn">دخول</button>
+      <button type="button" id="modeBtn" style="display:block;width:100%;margin-top:12px;border:0;background:none;color:var(--brand);font-weight:600;cursor:pointer">أول مرة؟ إنشاء حساب وتعيين كلمة مرور</button>
       <a href="index.html" style="display:block;text-align:center;margin-top:14px;font-size:.85rem;color:var(--muted)">تسجيل مقاول / مورد بدلًا من ذلك ←</a>
     </form>
   </div>
@@ -177,9 +179,9 @@
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=6"></script>
+<script src="assets/config.js?v=7"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="assets/admin.js?v=6"></script>
+<script src="assets/admin.js?v=7"></script>
 </body>
 </html>
