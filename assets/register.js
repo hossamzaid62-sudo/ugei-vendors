@@ -36,8 +36,22 @@
   const intro = $("#intro");
   let seen = false;
   try { seen = sessionStorage.getItem("ugei_intro") === "1"; sessionStorage.setItem("ugei_intro", "1"); } catch (e) {}
+  if (co.welcomeImage) intro.style.setProperty("--wimg", `url("${co.welcomeImage}")`);
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
-  else { const end = () => intro.classList.add("done"); setTimeout(end, 1900); intro.addEventListener("click", end); }
+  else {
+    document.documentElement.style.overflow = "hidden";
+    document.body.classList.add("intro-on");
+    let ended = false;
+    const end = () => {
+      if (ended) return; ended = true;
+      intro.classList.add("out");
+      document.documentElement.style.overflow = "";
+      setTimeout(() => document.body.classList.remove("intro-on"), 350);
+      setTimeout(() => intro.classList.add("done"), 1200);
+    };
+    const t = setTimeout(end, 3900);
+    $(".skip", intro).addEventListener("click", () => { clearTimeout(t); end(); });
+  }
 
   /* header over hero */
   const tb = $("#topbar");
@@ -54,7 +68,7 @@
     const to = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1400;
     const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
-  }), seen ? 900 : 2400);
+  }), seen ? 900 : 4600);
   $("#fName").textContent = co.nameEn + " (" + co.short + ")";
   $("#fAbout").textContent = co.nameAr + " – " + co.division;
   $("#fContact").innerHTML = `<div><a class="ltr" href="tel:${esc(co.phone.replace(/\s/g, ""))}">${esc(co.phone)}</a></div><div><a href="mailto:${esc(co.email)}">${esc(co.email)}</a></div><div><a href="${esc(co.website)}" target="_blank" rel="noopener">${esc(co.website.replace(/^https?:\/\//, ""))}</a></div>`;
