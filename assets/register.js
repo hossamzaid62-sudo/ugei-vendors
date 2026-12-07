@@ -36,7 +36,8 @@
   const intro = $("#intro");
   let seen = false;
   try { seen = sessionStorage.getItem("ugei_intro") === "1"; sessionStorage.setItem("ugei_intro", "1"); } catch (e) {}
-  if (co.welcomeImage) intro.style.setProperty("--wimg", `url("${co.welcomeImage}")`);
+  if (co.welcomeImage) intro.style.setProperty("--wimg", `url("${new URL(co.welcomeImage, location.href).href}")`);
+  if (co.welcomeImage2) intro.style.setProperty("--wimg2", `url("${new URL(co.welcomeImage2, location.href).href}")`);
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
   else {
     document.documentElement.style.overflow = "hidden";

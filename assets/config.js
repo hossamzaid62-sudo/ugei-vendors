@@ -25,7 +25,8 @@ window.APP_CONFIG = {
     motto: "Built on Expertise. Driven by Values.",
     logo: "assets/logo.png",
     /* صورة شاشة الترحيب (الافتتاحية). حط الصورة في assets/img وغيّر الاسم هنا */
-    welcomeImage: "assets/img/hero-full.jpg",
+    welcomeImage: "assets/img/welcome-1.jpg",
+    welcomeImage2: "assets/img/welcome-2.jpg",
     website: "https://www.ugei.com.eg",
     phone: "+20 26 110 2213",
     email: "info@ugei.com.eg",
