@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   body{background:var(--bg)}
@@ -94,6 +94,8 @@
   .cov-n{font-size:.82rem;color:var(--muted)}
   .cov-n .low{color:var(--brand);font-weight:700}
   @media (max-width:640px){.cov-row{grid-template-columns:1fr 90px}.cov-row .cov-bar{display:none}}
+  .team-form{display:grid;grid-template-columns:2fr 1.4fr auto;gap:10px;margin-bottom:12px}
+  @media (max-width:640px){.team-form{grid-template-columns:1fr}}
   .legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin-bottom:14px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
 </style>
@@ -127,6 +129,7 @@
       <nav class="tabs" id="tabs">
         <button data-tab="list" class="active">المسجلين</button>
         <button data-tab="coverage">تغطية البنود</button>
+        <button data-tab="team">الفريق</button>
         <button data-tab="qr" onclick="window.open('qr.html','_blank')">QR</button>
       </nav>
       <div class="who"><span id="whoEmail" class="ltr"></span><button class="btn btn-ghost btn-sm" id="logout">خروج</button></div>
@@ -169,6 +172,26 @@
       <div class="legend"><span><i style="background:var(--ok)"></i>Approved</span><span><i style="background:#c7c1b4"></i>باقي المسجلين</span></div>
       <div id="coverage"></div>
     </section>
+    <section id="tab-team" hidden>
+      <div class="sec-head" style="margin:26px 0 14px">
+        <h2 style="font-size:1.35rem">فريق الإدارة</h2>
+        <p>الإيميلات اللي ليها حق الدخول على لوحة الإدارة. لازم تكون على <bdi dir="ltr">@ugei.com.eg</bdi>.</p>
+      </div>
+      <form id="teamForm" class="team-form">
+        <input class="input" id="tEmail" type="email" placeholder="name@ugei.com.eg" required>
+        <input class="input" id="tName" type="text" placeholder="الاسم">
+        <button class="btn btn-primary btn-sm">إضافة للفريق</button>
+      </form>
+      <div class="alert alert-err" id="teamErr" hidden></div>
+      <div class="tbl-wrap"><table class="list" style="min-width:0"><thead><tr><th>الإيميل</th><th>الاسم</th><th>تاريخ الإضافة</th><th></th></tr></thead><tbody id="teamRows"></tbody></table></div>
+      <div class="review-box" style="margin-top:18px;font-size:.92rem">
+        <b>بعد إضافة الإيميل، الشخص محتاج حساب بكلمة مرور. طريقتين:</b>
+        <ol style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9">
+          <li>من Supabase: <a href="https://supabase.com/dashboard/project/qdobcwbmqrcdhimucdad/auth/users" target="_blank" rel="noopener">Authentication ← Users</a> ← Add user ← Create new user ← نفس الإيميل وكلمة مرور ← علّم Auto confirm user ← Create user.</li>
+          <li>أو هو بنفسه من صفحة الدخول ← "أول مرة؟ إنشاء حساب" (يشتغل بس لو "Allow new users to sign up" مفعّل و"Confirm email" مقفول في Supabase).</li>
+        </ol>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -179,9 +202,9 @@
 </aside>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=7"></script>
+<script src="assets/config.js?v=8"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="assets/admin.js?v=7"></script>
+<script src="assets/admin.js?v=8"></script>
 </body>
 </html>
