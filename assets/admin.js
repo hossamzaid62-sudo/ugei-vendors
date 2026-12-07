@@ -5,6 +5,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const DOMAIN = (C.ADMIN_EMAIL_DOMAIN || "ugei.com.eg").toLowerCase();
+  const allowed = (e) => String(e || "").trim().toLowerCase().endsWith("@" + DOMAIN);
   const sb = DEMO ? null : window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
 
   const STATUS = {
@@ -29,23 +31,23 @@
 
   /* ---------------- auth ---------------- */
   async function init() {
-    if (DEMO) {
-      $("#demoBanner").hidden = false;
-      user = { email: "demo@ugei.com.eg" };
-      rows = demoRows();
-      return enter();
-    }
+    if (DEMO) { $("#demoBanner").hidden = false; return; }
     const { data } = await sb.auth.getSession();
-    if (data.session) { user = data.session.user; await enter(); }
+    if (data.session) {
+      if (!allowed(data.session.user.email)) { await sb.auth.signOut(); return; }
+      user = data.session.user; await enter();
+    }
     sb.auth.onAuthStateChange((ev, session) => { if (ev === "SIGNED_OUT") location.reload(); });
   }
 
   $("#loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (DEMO) return;
-    const btn = $("#loginBtn"); btn.disabled = true;
+    const email = $("#lEmail").value.trim().toLowerCase();
     $("#loginErr").hidden = true;
-    const { data, error } = await sb.auth.signInWithPassword({ email: $("#lEmail").value.trim(), password: $("#lPass").value });
+    if (!allowed(email)) { $("#loginErr").innerHTML = 'الدخول متاح لموظفي UGEI فقط، بالبريد الإلكتروني <bdi dir="ltr">@' + esc(DOMAIN) + "</bdi>"; $("#loginErr").hidden = false; return; }
+    if (DEMO) { user = { email }; rows = demoRows(); return enter(); }
+    const btn = $("#loginBtn"); btn.disabled = true;
+    const { data, error } = await sb.auth.signInWithPassword({ email: email, password: $("#lPass").value });
     btn.disabled = false;
     if (error) { $("#loginErr").textContent = "الإيميل أو الباسورد غلط."; $("#loginErr").hidden = false; return; }
     user = data.user;

@@ -169,7 +169,7 @@ section.block{padding:72px 0}
 .field label,.field .lbl{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
 .field label .en,.field .lbl .en{color:var(--muted);font-weight:400;font-size:.78rem;margin-inline-start:6px}
 .req{color:var(--brand)}
-.field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=url],.field input[type=number],.field input[type=date],.field select,.field textarea,.input{width:100%;border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:11px 13px;background:#fff;font-size:.97rem;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input[type=text],.field input[type=password],.field input[type=tel],.field input[type=email],.field input[type=url],.field input[type=number],.field input[type=date],.field select,.field textarea,.input{width:100%;border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:11px 13px;background:#fff;font-size:.97rem;outline:none;transition:border-color .15s,box-shadow .15s}
 .field textarea{min-height:90px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus,.input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(22,25,31,.08)}
 .field .hint{font-size:.8rem;color:var(--muted);margin-top:5px}
@@ -337,3 +337,19 @@ footer.site .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);pa
 .pastwork{background:#fbfbfc;border:1px solid var(--line);border-radius:14px;padding:18px}
 .pastwork.invalid{border-color:var(--brand);background:#fffafa}
 @media (max-width:600px){.motto{letter-spacing:.2em;font-size:.6rem}.motto::after{display:none}.hero .cta .btn{flex:1}}
+
+/* two-door gate in hero */
+.gate{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px}
+.gate-card{position:relative;display:block;text-decoration:none;color:#fff;padding:22px 24px 22px 56px;border:1px solid rgba(217,184,103,.45);background:rgba(18,22,28,.55);backdrop-filter:blur(8px);transition:background .25s,border-color .25s,transform .25s}
+.gate-card:hover{background:rgba(18,22,28,.8);border-color:var(--gold-2);transform:translateY(-2px)}
+.gate-card.main{background:var(--brand);border-color:var(--brand)}
+.gate-card.main:hover{background:var(--brand-ink);border-color:var(--brand-ink)}
+.gate-card small{display:block;font-family:var(--font-en);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px;direction:ltr;text-align:right}
+.gate-card.main small{color:#ffd9da}
+.gate-card b{display:block;font-size:1.25rem;font-weight:700;margin-bottom:4px}
+.gate-card span{display:block;font-size:.84rem;color:#d3d9df}
+.gate-card.main span{color:#ffe7e8}
+.gate-card i{position:absolute;inset-inline-end:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:1.4rem;color:var(--gold-2);transition:inset-inline-end .25s}
+.gate-card.main i{color:#fff}
+.gate-card:hover i{inset-inline-end:14px}
+@media (max-width:600px){.gate{grid-template-columns:1fr}}
