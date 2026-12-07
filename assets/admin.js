@@ -47,12 +47,38 @@
     if (!allowed(email)) { $("#loginErr").innerHTML = 'الدخول متاح لموظفي UGEI فقط، بالبريد الإلكتروني <bdi dir="ltr">@' + esc(DOMAIN) + "</bdi>"; $("#loginErr").hidden = false; return; }
     if (DEMO) { user = { email }; rows = demoRows(); return enter(); }
     const btn = $("#loginBtn"); btn.disabled = true;
+    if (signupMode) {
+      const pw = $("#lPass").value, pw2 = $("#lPass2").value;
+      if (pw.length < 8) { btn.disabled = false; return showErr("كلمة المرور لازم تكون 8 حروف أو أرقام على الأقل."); }
+      if (pw !== pw2) { btn.disabled = false; return showErr("كلمتا المرور غير متطابقتين."); }
+      const { data: su, error: se } = await sb.auth.signUp({ email, password: pw });
+      btn.disabled = false;
+      if (se) {
+        const m = String(se.message || "");
+        if (/not allowed|disabled/i.test(m) && /signup/i.test(m)) return showErr("إنشاء الحسابات غير مفعّل حاليًا. تواصل مع مسؤول النظام.");
+        if (/already|registered|exists/i.test(m)) return showErr("الإيميل ده عنده حساب بالفعل. ادخل بكلمة المرور.");
+        if (/database error|signup_not_allowed/i.test(m)) return showErr("الإيميل ده مش متضاف في قائمة الإدارة. اطلب إضافته أولًا.");
+        return showErr("تعذّر إنشاء الحساب: " + m);
+      }
+      if (!su.session) return showErr("تم إنشاء الحساب. افتح الإيميل لتفعيله ثم ادخل.", true);
+      user = su.user; return enter();
+    }
     const { data, error } = await sb.auth.signInWithPassword({ email: email, password: $("#lPass").value });
     btn.disabled = false;
     if (error) { $("#loginErr").textContent = "الإيميل أو الباسورد غلط."; $("#loginErr").hidden = false; return; }
     user = data.user;
     await enter();
   });
+  let signupMode = false;
+  function showErr(t, ok) { const e = $("#loginErr"); e.textContent = t; e.hidden = false; e.className = ok ? "alert alert-info" : "alert alert-err"; }
+  $("#modeBtn").onclick = () => {
+    signupMode = !signupMode;
+    $("#pass2Wrap").hidden = !signupMode;
+    $("#loginBtn").textContent = signupMode ? "إنشاء الحساب" : "دخول";
+    $("#modeBtn").textContent = signupMode ? "عندي حساب بالفعل؟ دخول" : "أول مرة؟ إنشاء حساب وتعيين كلمة مرور";
+    $("#lPass").autocomplete = signupMode ? "new-password" : "current-password";
+    $("#loginErr").hidden = true;
+  };
   $("#logout").onclick = async () => { if (DEMO) return toast("عرض تجريبي"); await sb.auth.signOut(); location.reload(); };
 
   async function enter() {
