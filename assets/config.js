@@ -6,14 +6,14 @@
 window.APP_CONFIG = {
   /* 1) بيانات Supabase — من Project Settings > API
         لو فاضيين، الموقع بيشتغل "عرض تجريبي" من غير ما يحفظ حاجة. */
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://qdobcwbmqrcdhimucdad.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_5d16ELPmDxS3Tgvotx4ZhQ_QZ518d0R",
 
   /* الدخول للوحة الإدارة مسموح فقط لإيميلات الدومين ده (ومتحقق منه كمان في قاعدة البيانات) */
   ADMIN_EMAIL_DOMAIN: "ugei.com.eg",
 
   /* 2) لينك صفحة التسجيل بعد الرفع (للـ QR). لو فاضي بياخد لينك الصفحة الحالية. */
-  PUBLIC_URL: "",
+  PUBLIC_URL: "https://hossamzaid62-sudo.github.io/ugei-vendors/",
 
   /* 3) بيانات الشركة */
   company: {
