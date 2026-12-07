@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التعاقدات | UGEI Vendors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  body{background:var(--bg)}
+  .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--dark)}
+  .login .box{background:#fff;border-radius:18px;padding:34px;width:min(400px,100%);box-shadow:var(--shadow)}
+  .login .brand{margin-bottom:22px}
+  .login h2{margin:0 0 4px;font-size:1.25rem}
+  .login p{margin:0 0 20px;color:var(--muted);font-size:.9rem}
+  .login .field{margin-bottom:14px}
+  .app{display:none}
+  .app .topbar .wrap{flex-wrap:wrap;height:auto;min-height:68px;padding:10px 0}
+  table.list td a{color:var(--ink);text-decoration:none}
+  @media (max-width:760px){.who #whoEmail{display:none}.app .topbar .tabs{order:3;width:100%;justify-content:center}.app .topbar .brand small{display:none}}
+  .app.show{display:block}
+  .tabs{display:flex;gap:4px}
+  .tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--ink-2);font-size:.9rem}
+  .tabs button.active{background:var(--ink);color:#fff}
+  .who{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer}
+  .kpi b{display:block;font-size:1.7rem;line-height:1.2}
+  .kpi span{font-size:.85rem;color:var(--muted)}
+  .kpi.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  @media (max-width:860px){.kpis{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:520px){.kpis{grid-template-columns:1fr 1fr}}
+  .filters{display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:10px;margin-bottom:14px;align-items:center}
+  .filters select,.filters input{border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;background:#fff;font-size:.9rem;width:100%}
+  @media (max-width:980px){.filters{grid-template-columns:1fr 1fr}}
+  .tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:auto}
+  table.list{width:100%;border-collapse:collapse;font-size:.9rem;min-width:900px}
+  table.list th{text-align:right;font-weight:600;color:var(--muted);font-size:.8rem;padding:12px 14px;border-bottom:1px solid var(--line);background:#faf9f6;white-space:nowrap;position:sticky;top:0}
+  table.list td{padding:12px 14px;border-bottom:1px solid #efece6;vertical-align:top}
+  table.list tr:hover td{background:#faf9f6;cursor:pointer}
+  table.list .co b{display:block}
+  table.list .co small{color:var(--muted)}
+  .tchips{display:flex;flex-wrap:wrap;gap:4px;max-width:320px}
+  .tchip{font-size:.75rem;background:var(--grey-soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .badge{direction:ltr;display:inline-block;font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .st-new{background:var(--info-soft);color:var(--info)}
+  .st-review{background:var(--warn-soft);color:var(--warn)}
+  .st-approved{background:var(--ok-soft);color:var(--ok)}
+  .st-rejected{background:var(--grey-soft);color:var(--ink-2)}
+  .st-blacklist{background:#2a2a2a;color:#fff}
+  .dup{font-size:.72rem;color:var(--brand);font-weight:700}
+  .stars{color:#d49a00;letter-spacing:1px}
+  .empty{padding:50px;text-align:center;color:var(--muted)}
+  .count-line{font-size:.85rem;color:var(--muted);margin:0 0 8px}
+  /* drawer */
+  .drawer-bg{position:fixed;inset:0;background:rgba(20,24,32,.4);display:none;z-index:80}
+  .drawer-bg.show{display:block}
+  .drawer{position:fixed;top:0;bottom:0;left:0;width:min(640px,100%);background:#fff;z-index:90;transform:translateX(-102%);visibility:hidden;transition:transform .22s,visibility .22s;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.15)}
+  .drawer.show{transform:none;visibility:visible}
+  .d-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .d-head h3{margin:0;font-size:1.2rem}
+  .d-head small{color:var(--muted)}
+  .d-close{border:0;background:var(--grey-soft);width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex:none}
+  .d-body{flex:1;overflow:auto;padding:20px 24px}
+  .d-sec{margin-bottom:22px}
+  .d-sec h4{margin:0 0 10px;font-size:.82rem;color:var(--muted);letter-spacing:.03em}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:.92rem}
+  .kv dt{color:var(--muted)}.kv dd{margin:0}
+  .mini{width:100%;border-collapse:collapse;font-size:.86rem}
+  .mini th,.mini td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
+  .mini th{color:var(--muted);font-weight:600}
+  .docs{display:grid;gap:8px}
+  .doc{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .contact-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .review-box{background:#faf9f6;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .seg button{direction:ltr;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer;font-weight:600}
+  .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .rate{display:flex;gap:2px;margin-bottom:12px}
+  .rate button{border:0;background:none;font-size:1.5rem;cursor:pointer;color:#d8d3c8;padding:0 2px}
+  .rate button.on{color:#d49a00}
+  .hist{font-size:.8rem;color:var(--muted);margin-top:10px}
+  /* coverage */
+  .cov-group{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
+  .cov-group h3{margin:0 0 12px;font-size:1rem}
+  .cov-row{display:grid;grid-template-columns:220px 1fr 120px;gap:12px;align-items:center;padding:6px 0;font-size:.9rem;cursor:pointer}
+  .cov-row:hover{background:#faf9f6}
+  .cov-bar{height:10px;background:var(--grey-soft);border-radius:99px;overflow:hidden;display:flex}
+  .cov-bar .a{background:var(--ok)}.cov-bar .o{background:#c7c1b4}
+  .cov-n{font-size:.82rem;color:var(--muted)}
+  .cov-n .low{color:var(--brand);font-weight:700}
+  @media (max-width:640px){.cov-row{grid-template-columns:1fr 90px}.cov-row .cov-bar{display:none}}
+  .legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin-bottom:14px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="demoBanner" class="demo-banner" hidden>عرض تجريبي ببيانات وهمية: اربط Supabase من config.js عشان تشتغل على البيانات الحقيقية.</div>
+
+<!-- Login -->
+<div class="login" id="login">
+  <div class="box">
+    <div class="brand" id="lBrand"><img id="lLogo" alt="UGEI"><span class="txt-logo">UGEI</span><span><b>Vendor Registry</b><small>Contracts &amp; Procurement</small></span></div>
+    <h2>دخول فريق التعاقدات</h2>
+    <p>الدخول بالإيميل والباسورد اللي اتعملولك.</p>
+    <form id="loginForm">
+      <div class="alert alert-err" id="loginErr" hidden></div>
+      <div class="field"><label for="lEmail">الإيميل</label><input id="lEmail" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="lPass">الباسورد</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" style="width:100%" id="loginBtn">دخول</button>
+    </form>
+  </div>
+</div>
+
+<!-- App -->
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="wrap" style="width:min(1320px,100% - 32px)">
+      <a class="brand" id="aBrand" href="index.html" target="_blank"><img id="aLogo" alt="UGEI"><span class="txt-logo">UGEI</span><span><b>Vendor Registry</b><small>Contracts &amp; Procurement</small></span></a>
+      <nav class="tabs" id="tabs">
+        <button data-tab="list" class="active">المسجلين</button>
+        <button data-tab="coverage">تغطية البنود</button>
+        <button data-tab="qr" onclick="window.open('qr.html','_blank')">QR</button>
+      </nav>
+      <div class="who"><span id="whoEmail" class="ltr"></span><button class="btn btn-ghost btn-sm" id="logout">خروج</button></div>
+    </div>
+  </header>
+
+  <main class="wrap" style="width:min(1320px,100% - 32px);padding-bottom:60px">
+    <section id="tab-list">
+      <div class="kpis" id="kpis"></div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="بحث بالاسم، الموبايل، رقم التسجيل، العميل…">
+        <select id="fTrade"><option value="">كل البنود</option></select>
+        <select id="fType"><option value="">كل الأنواع</option></select>
+        <select id="fGov"><option value="">كل المحافظات</option></select>
+        <select id="fSource"><option value="">كل المصادر</option><option value="web">تسجيل من الموقع</option><option value="internal_list">شيت الشركة</option></select>
+        <select id="fSort">
+          <option value="new">الأحدث</option><option value="old">الأقدم</option>
+          <option value="rating">الأعلى تقييمًا</option><option value="name">الاسم</option>
+        </select>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" id="refresh" title="تحديث">↻</button>
+          <button class="btn btn-primary btn-sm" id="export">تصدير Excel</button>
+        </div>
+      </div>
+      <p class="count-line" id="countLine"></p>
+      <div class="tbl-wrap">
+        <table class="list">
+          <thead><tr><th>رقم التسجيل</th><th>الشركة</th><th>النوع</th><th>البنود</th><th>المحافظة</th><th>التواصل</th><th>التقييم</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>مفيش نتائج.</div>
+      </div>
+    </section>
+
+    <section id="tab-coverage" hidden>
+      <div class="sec-head" style="margin:26px 0 14px">
+        <h2 style="font-size:1.35rem">تغطية البنود</h2>
+        <p>عدد الشركات في كل بند. البنود اللي فيها أقل من 3 شركات Approved محتاجة تدوّر لها على موردين. دوس على البند يفتحلك الشركات.</p>
+      </div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Approved</span><span><i style="background:#c7c1b4"></i>باقي المسجلين</span></div>
+      <div id="coverage"></div>
+    </section>
+  </main>
+</div>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head"><div><h3 id="dTitle"></h3><small id="dSub"></small></div><button class="d-close" id="dClose" aria-label="إغلاق">×</button></div>
+  <div class="d-body" id="dBody"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

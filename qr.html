@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR التسجيل | UGEI Vendors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  body{background:var(--bg)}
+  .tools{width:min(860px,100% - 32px);margin:24px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .tools .url{flex:1;min-width:240px;display:flex;gap:8px}
+  .tools .url input{flex:1;border:1px solid var(--line-2);border-radius:999px;padding:9px 16px;direction:ltr;font-size:.9rem;background:#fff}
+  .tools .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .poster{width:min(794px,100% - 32px);margin:22px auto 40px;background:#fff;border-radius:6px;box-shadow:var(--shadow);overflow:hidden;aspect-ratio:210/297;display:flex;flex-direction:column}
+  .p-top{background:var(--dark);color:#fff;padding:7% 8% 6%;position:relative;overflow:hidden}
+  .p-top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px}
+  .p-top::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:10px;background:var(--brand)}
+  .p-top>*{position:relative}
+  .p-logo{background:#fff;display:inline-block;border-radius:10px;padding:10px 16px;margin-bottom:6%}
+  .p-logo img{height:52px;display:block}
+  .p-logo .txt-logo{display:none;font-weight:800;font-size:1.6rem;color:var(--brand)}
+  .p-logo.no-img img{display:none}.p-logo.no-img .txt-logo{display:block}
+  .p-top .k{color:var(--gold-2);font-weight:600;font-size:clamp(.8rem,2vw,1.05rem)}
+  .p-top h1{font-size:clamp(1.6rem,5vw,2.7rem);line-height:1.3;margin:8px 0 10px}
+  .p-top p{color:#c9ced8;margin:0;font-size:clamp(.85rem,2vw,1.1rem)}
+  .p-mid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:6% 8%;align-items:center}
+  .qr-box{border:2px solid var(--ink);border-radius:14px;padding:6%;text-align:center}
+  .qr-box canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+  .qr-box small{display:block;margin-top:10px;font-weight:700;font-size:clamp(.75rem,1.8vw,.95rem)}
+  .p-steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .p-steps li{display:flex;gap:12px;align-items:flex-start;font-size:clamp(.8rem,2vw,1.05rem)}
+  .p-steps li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}
+  .p-steps h3{margin:0 0 4px;font-size:clamp(.95rem,2.3vw,1.25rem)}
+  .p-bot{border-top:1px solid var(--line);padding:3.5% 8%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:clamp(.7rem,1.6vw,.9rem);color:var(--ink-2)}
+  .p-bot .ltr{font-weight:600}
+  @media (max-width:560px){.p-mid{grid-template-columns:1fr}.poster{aspect-ratio:auto}}
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .tools,.toast{display:none!important}
+    .poster{width:210mm;height:297mm;margin:0;box-shadow:none;border-radius:0;aspect-ratio:auto}
+    .p-top,.p-steps li b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <div class="url"><input id="url" aria-label="لينك التسجيل"><button class="btn btn-ghost btn-sm" id="copy">نسخ</button></div>
+  <div class="acts">
+    <button class="btn btn-ghost btn-sm" id="dlQr">تحميل QR (PNG)</button>
+    <button class="btn btn-ghost btn-sm" id="dlCard">صورة للواتساب</button>
+    <a class="btn btn-ghost btn-sm" id="waShare" target="_blank" rel="noopener">إرسال واتساب</a>
+    <button class="btn btn-primary btn-sm" onclick="window.print()">طباعة البوستر</button>
+  </div>
+</div>
+
+<div class="poster" id="poster">
+  <div class="p-top">
+    <div class="p-logo" id="pLogo"><img id="logo" alt="UGEI"><span class="txt-logo">UGEI</span></div>
+    <div class="k" id="pDiv"></div>
+    <h1>تسجيل المقاولين والموردين</h1>
+    <p>تشطيبات · ديكور · ألوميتال · كهروميكانيكال · توريدات</p>
+    <div class="ltr" style="margin-top:14px;font-family:Georgia,serif;color:#fff;font-size:clamp(.9rem,2vw,1.15rem)"><span style="color:var(--gold-2)">Investing</span> in Trust</div>
+  </div>
+  <div class="p-mid">
+    <div class="qr-box"><canvas id="qr"></canvas><small>امسح الكود بكاميرا المحمول</small></div>
+    <ol class="p-steps">
+      <li><b>1</b><div><h3>امسح الكود</h3>لفتح نموذج التسجيل.</div></li>
+      <li><b>2</b><div><h3>أدخل البيانات</h3>البنود وسابقة الأعمال، مع رفع السجل التجاري والبطاقة الضريبية.</div></li>
+      <li><b>3</b><div><h3>المراجعة والتأهيل</h3>تتم مراجعة الطلب من إدارة التعاقدات والتواصل عند وجود مشروع مناسب.</div></li>
+    </ol>
+  </div>
+  <div class="p-bot"><span id="pName"></span><span class="ltr" id="pContact"></span></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  const C = window.APP_CONFIG, co = C.company;
+  const $ = (s) => document.querySelector(s);
+  const defUrl = C.PUBLIC_URL || location.href.replace(/qr\.html.*$/, "");
+  const logo = $("#logo");
+  logo.src = co.logo || ""; logo.onerror = () => $("#pLogo").classList.add("no-img");
+  $("#pDiv").textContent = co.nameEn + " · " + co.division;
+  $("#pName").textContent = co.nameAr;
+  $("#pContact").textContent = co.phone + "  ·  " + co.email;
+  $("#url").value = defUrl;
+
+  function matrix(text) {
+    const q = qrcode(0, "M"); q.addData(unescape(encodeURIComponent(text))); q.make();
+    return q;
+  }
+  function drawQR(canvas, text, px, margin) {
+    const q = matrix(text), n = q.getModuleCount(), cell = Math.floor(px / (n + margin * 2));
+    const size = cell * (n + margin * 2);
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#16191f";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+    return canvas;
+  }
+  function render() {
+    const u = $("#url").value.trim() || defUrl;
+    drawQR($("#qr"), u, 900, 1);
+    const msg = "السادة المحترمين،\nيمكنكم تسجيل بيانات شركتكم كمقاول أو مورد لدى " + co.short + " من خلال الرابط التالي:\n" + u;
+    $("#waShare").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  }
+  $("#url").addEventListener("input", render);
+  render();
+
+  const save = (canvas, name) => {
+    const a = document.createElement("a");
+    a.download = name; a.href = canvas.toDataURL("image/png"); a.click();
+  };
+  $("#dlQr").onclick = () => save(drawQR(document.createElement("canvas"), $("#url").value.trim() || defUrl, 1200, 3), "UGEI_Vendor_QR.png");
+
+  $("#dlCard").onclick = async () => {
+    try { await document.fonts.ready; } catch (e) {}
+    const W = 1080, H = 1350, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const x = cv.getContext("2d");
+    x.fillStyle = "#2b333c"; x.fillRect(0, 0, W, 520);
+    x.fillStyle = "#c8141d"; x.fillRect(W - 14, 0, 14, 520); x.fillStyle = "#b8913a"; x.fillRect(0, 516, W, 4);
+    x.strokeStyle = "rgba(255,255,255,.05)";
+    for (let i = 0; i < W; i += 44) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 520); x.stroke(); }
+    for (let i = 0; i < 520; i += 44) { x.beginPath(); x.moveTo(0, i); x.lineTo(W, i); x.stroke(); }
+    x.fillStyle = "#fff"; x.fillRect(0, 520, W, H - 520);
+    x.direction = "rtl"; x.textAlign = "right";
+    const F = '"IBM Plex Sans Arabic", Tahoma, sans-serif';
+    // logo
+    let logoOk = false;
+    try {
+      const im = new Image(); im.crossOrigin = "anonymous"; im.src = co.logo;
+      await new Promise((res, rej) => { im.onload = res; im.onerror = rej; setTimeout(rej, 3000); });
+      const h = 80, w = im.width * (h / im.height);
+      x.fillStyle = "#fff"; x.beginPath(); x.roundRect(W - 80 - w - 32, 70, w + 32, h + 24, 12); x.fill();
+      x.drawImage(im, W - 80 - w - 16, 82, w, h); logoOk = true;
+      x.getImageData(0, 0, 1, 1);
+    } catch (e) { logoOk = false; }
+    if (!logoOk) { x.fillStyle = "#fff"; x.font = "700 64px " + F; x.direction = "ltr"; x.textAlign = "right"; x.fillText(co.short, W - 80, 140); x.direction = "rtl"; }
+    x.fillStyle = "#d9b867"; x.font = "600 30px " + F; x.fillText(co.division + " · إدارة التعاقدات والمشتريات", W - 80, 260);
+    x.fillStyle = "#fff"; x.font = "700 58px " + F;
+    x.fillText("تسجيل المقاولين والموردين", W - 80, 350);
+    x.fillStyle = "#c9ced8"; x.font = "400 32px " + F;
+    x.fillText("تشطيبات · ديكور · ألوميتال · كهروميكانيكال · توريدات", W - 80, 430);
+    const q = drawQR(document.createElement("canvas"), $("#url").value.trim() || defUrl, 560, 2);
+    x.drawImage(q, (W - 560) / 2, 600, 560, 560);
+    x.fillStyle = "#16191f"; x.textAlign = "center"; x.font = "700 36px " + F;
+    x.fillText("امسح الكود للتسجيل", W / 2, 1225);
+    x.fillStyle = "#6b7280"; x.font = "400 26px " + F; x.direction = "ltr";
+    x.fillText(co.phone + "   ·   " + co.email, W / 2, 1285);
+    try { save(cv, "UGEI_Vendor_Registration.png"); }
+    catch (e) { toast("تعذّر إنشاء الصورة. استخدم تحميل QR أو الطباعة."); }
+  };
+
+  $("#copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("#url").value); toast("تم النسخ"); }
+    catch (e) { $("#url").select(); document.execCommand("copy"); toast("تم النسخ"); }
+  };
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
+})();
+</script>
+</body>
+</html>
