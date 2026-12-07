@@ -1,0 +1,36 @@
+# بيبعت طلب بسيط لقاعدة البيانات كل 3 أيام عشان Supabase (الخطة المجانية) ميقفلش المشروع.
+# بيقرا الرابط والمفتاح من assets/config.js، فمش محتاج أي إعداد.
+# وكل 45 يوم بيعمل commit صغير عشان GitHub ميوقفش الـ workflow في الريبو العام.
+name: keep-database-awake
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -oP 'SUPABASE_URL:\s*"\K[^"]+' assets/config.js || true)
+          KEY=$(grep -oP 'SUPABASE_ANON_KEY:\s*"\K[^"]+' assets/config.js || true)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase not configured yet"; exit 0; fi
+          curl -fsS -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
+      - name: Keep workflow enabled
+        run: |
+          LAST=$(git log -1 --format=%ct)
+          NOW=$(date +%s)
+          if [ $(( (NOW - LAST) / 86400 )) -ge 45 ]; then
+            date -u +%Y-%m-%dT%H:%MZ > .github/last-ping
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/last-ping
+            git commit -m "keepalive"
+            git push
+          fi
