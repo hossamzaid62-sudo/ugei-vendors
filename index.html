@@ -18,7 +18,8 @@
 <body>
 <div id="demoBanner" class="demo-banner" hidden>نسخة تجريبية: لا يتم حفظ البيانات.</div>
 
-<header class="topbar">
+<div id="intro" aria-hidden="true"><div class="box"><img src="assets/logo.png" alt=""><div class="line"></div><p>Investing in Trust</p></div></div>
+<header class="topbar over" id="topbar">
   <div class="wrap">
     <a class="brand" id="brand" href="#top">
       <img id="logo" alt="UGEI" src="">
@@ -36,38 +37,35 @@
 
 <main id="top">
   <section class="hero">
-    <div class="photo" aria-hidden="true"></div>
-    <div class="wrap">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="inner">
       <div class="copy">
-        <div class="motto ltr">Built on Expertise · Driven by Values</div>
-        <div class="display ltr"><span>Investing</span> in Trust</div>
-        <h1>بوابة تسجيل المقاولين والموردين</h1>
-        <p class="lead">للشركات العاملة في التشطيبات الداخلية والأعمال الكهروميكانيكية والتوريدات. تُراجع إدارة التعاقدات كل طلب، وتُدعى الشركات المؤهلة للتسعير في المشروعات المناسبة لتخصصها.</p>
-        <div class="cta">
+        <div class="motto fade-in">Built on Expertise · Driven by Values</div>
+        <div class="display" aria-label="Investing in Trust"><span class="w">Investing</span> <span class="w" style="color:#fff;font-style:normal">in</span> <span class="w" style="color:#fff;font-style:normal">Trust</span></div>
+        <h1 class="fade-in d1">بوابة تسجيل المقاولين والموردين</h1>
+        <p class="lead fade-in d2">للشركات العاملة في التشطيبات الداخلية والأعمال الكهروميكانيكية والتوريدات. تُراجع إدارة التعاقدات كل طلب، وتُدعى الشركات المؤهلة للتسعير في المشروعات المناسبة لتخصصها.</p>
+        <div class="cta fade-in d3">
           <a class="btn btn-primary" href="#register">ابدأ التسجيل</a>
           <a class="btn btn-outline-light" href="#projects">مشروعاتنا</a>
         </div>
-        <div class="stats">
-          <div><b>20+</b><span>Years of technical excellence</span></div>
-          <div><b>3×</b><span>ISO certified systems</span></div>
-          <div><b>4</b><span>Turnkey lifecycle phases</span></div>
-        </div>
       </div>
-      <aside class="hero-card">
-        <h3>المستندات المطلوبة</h3>
-        <ul>
-          <li><i>1</i><span>سجل تجاري ساري</span></li>
-          <li><i>2</i><span>بطاقة ضريبية</span></li>
-          <li><i>3</i><span>بروفايل الشركة أو سابقة الأعمال (PDF أو رابط)</span></li>
-          <li><i>4</i><span>بيانات أهم المشروعات والعملاء</span></li>
-        </ul>
-      </aside>
     </div>
-    <div class="hero-skyline" aria-hidden="true"></div>
+    <div class="hero-bar fade-in d4">
+      <div class="wrap2">
+        <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>Years of Excellence</span></div>
+        <div class="stat"><b data-count="17">17</b><span>Signature Projects</span></div>
+        <div class="stat"><b data-count="3" data-suffix="×">3×</b><span>ISO Certified Systems</span></div>
+        <div class="stat"><b data-count="4">4</b><span>Turnkey Lifecycle Phases</span></div>
+      </div>
+    </div>
   </section>
 
+  <div class="ticker" id="trusted"><div class="lbl">Trusted by</div><div class="track" id="ticker"></div></div>
+
   <section class="block" id="about" dir="ltr">
-    <div class="wrap about-grid">
+    <div class="wrap about-grid reveal">
       <div class="about-copy">
         <div class="kicker">About UGEI</div>
         <h2>Over 20 Years of<br>Technical Excellence</h2>
@@ -81,7 +79,7 @@
 
   <section style="padding:0 0 72px;background:#fff" dir="ltr">
     <div class="wrap">
-      <div class="iso">
+      <div class="iso reveal">
         <div><h3>The QHSE Framework</h3><p>A certified integrated management system for quality, occupational health &amp; safety and the environment. We expect the same standards from every partner on site.</p></div>
         <div class="iso-list" id="isoList"></div>
       </div>
@@ -95,7 +93,7 @@
         <h2>Selected Projects</h2>
         <p>Headquarters for global and regional leaders across New Cairo, the New Administrative Capital and Smart Village.</p>
       </div>
-      <div class="projects" id="projectsGrid"></div>
+      <div class="projects reveal" id="projectsGrid"></div>
       <p class="clients" id="clientsLine"></p>
     </div>
   </section>
@@ -106,7 +104,7 @@
         <div class="kicker">خطوات التسجيل</div>
         <h2>مراحل التسجيل</h2>
       </div>
-      <div class="steps">
+      <div class="steps reveal">
         <div class="step"><h3>تسجيل البيانات</h3><p>حوالي 10 دقائق من المحمول أو الكمبيوتر، مع رقم تسجيل عند الإرسال.</p></div>
         <div class="step"><h3>مراجعة المستندات</h3><p>مراجعة السجل التجاري والبطاقة الضريبية وسابقة الأعمال.</p></div>
         <div class="step"><h3>التقييم والتأهيل</h3><p>قد يشمل زيارة موقع أو اجتماعًا أو طلب عينات.</p></div>
@@ -121,6 +119,12 @@
         <div class="kicker">نموذج التسجيل</div>
         <h2>بيانات الشركة</h2>
         <p>الحقول المميزة بعلامة <span class="req">*</span> إلزامية. تُحفظ البيانات على جهازك حتى الإرسال، ويمكن استكمال النموذج لاحقًا.</p>
+      </div>
+      <div class="docs-strip">
+        <div><i>1</i><span>سجل تجاري ساري</span></div>
+        <div><i>2</i><span>بطاقة ضريبية</span></div>
+        <div><i>3</i><span>بروفايل الشركة أو سابقة الأعمال</span></div>
+        <div><i>4</i><span>بيانات أهم المشروعات والعملاء</span></div>
       </div>
       <div class="form-shell" id="formShell">
         <div class="progress" id="progress"></div>
