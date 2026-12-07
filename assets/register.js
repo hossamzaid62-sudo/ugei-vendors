@@ -29,6 +29,32 @@
   $("#isoList").innerHTML = (co.iso || []).map((d) => `<div><b>${esc(d.code)}</b><span>${esc(d.ar)}</span></div>`).join("");
   $("#projectsGrid").innerHTML = (co.projects || []).map((d) => `<figure class="proj"><img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy"><figcaption><b>${esc(d.name)}</b><span>${esc(d.loc)}</span></figcaption></figure>`).join("");
   $("#clientsLine").textContent = co.clientsLine || "";
+  const names = (co.clientsLine || "").split("·").map((x) => x.trim()).filter(Boolean);
+  $("#ticker").innerHTML = names.concat(names).map((n) => `<span>${esc(n)}</span>`).join("");
+
+  /* opening sequence */
+  const intro = $("#intro");
+  let seen = false;
+  try { seen = sessionStorage.getItem("ugei_intro") === "1"; sessionStorage.setItem("ugei_intro", "1"); } catch (e) {}
+  if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) intro.remove();
+  else { const end = () => intro.classList.add("done"); setTimeout(end, 1900); intro.addEventListener("click", end); }
+
+  /* header over hero */
+  const tb = $("#topbar");
+  const onScroll = () => tb.classList.toggle("over", window.scrollY < window.innerHeight * 0.75 - 70);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* reveal + counters */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in"); io.unobserve(en.target);
+  }), { threshold: 0.12 }) : null;
+  $$(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+  setTimeout(() => $$("[data-count]").forEach((el) => {
+    const to = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), seen ? 900 : 2400);
   $("#fName").textContent = co.nameEn + " (" + co.short + ")";
   $("#fAbout").textContent = co.nameAr + " – " + co.division;
   $("#fContact").innerHTML = `<div><a class="ltr" href="tel:${esc(co.phone.replace(/\s/g, ""))}">${esc(co.phone)}</a></div><div><a href="mailto:${esc(co.email)}">${esc(co.email)}</a></div><div><a href="${esc(co.website)}" target="_blank" rel="noopener">${esc(co.website.replace(/^https?:\/\//, ""))}</a></div>`;
@@ -92,17 +118,26 @@
   <div class="field" data-f="vendor_type" style="margin-bottom:22px"><span class="lbl">نوع الشركة <span class="req">*</span></span>
     <div class="radio-cards">${C.vendorTypes.map((v) => `<label><input type="radio" name="vendor_type" value="${v.value}"><div>${esc(v.label)}</div></label>`).join("")}</div>
     <div class="err"></div></div>
-  <div class="field" data-f="trades"><span class="lbl">البنود <span class="req">*</span></span>
+  <div class="field" data-f="trades"><span class="lbl">تصنيف الشركة (البنود) <span class="req">*</span></span>
+    <div class="hint" style="margin:0 0 10px">اختر تصنيفًا واحدًا على الأقل. إن لم تجد تصنيفك، أضفه من الخانة أسفل القائمة.</div>
     <input class="input trade-search" id="tradeSearch" type="search" placeholder="ابحث عن بند… (مثال: جبسية، ألومنيوم، MEP)">
     <div class="selected-bar" id="selectedBar"></div>
     ${tradeGroupsHtml}
+    <details class="trade-group" id="customGroup" hidden open><summary><span>تصنيفات مضافة<span class="count"></span></span></summary><div class="chips" id="customChips"></div></details>
+    <div class="add-trade"><input class="input" id="newTrade" type="text" maxlength="60" placeholder="إضافة تصنيف غير موجود في القائمة"><button type="button" class="btn btn-ghost btn-sm" id="addTrade">+ إضافة تصنيف</button></div>
     <div class="err"></div></div>
-  <div class="grid" style="margin-top:18px">
-    ${field("other_trades", "بنود أخرى غير مدرجة", { full: true, ph: "افصل بين البنود بفاصلة" })}
-  </div>
   <div class="field" data-f="regions" style="margin-top:18px"><span class="lbl">نطاق العمل الجغرافي</span>
     <div class="chips">${C.regions.map((r) => `<label class="chip"><input type="checkbox" name="regions" value="${esc(r)}"><span>${esc(r)}</span></label>`).join("")}</div></div>`);
 
+  const EXP_DOCS = ["profile", "photos"];
+  const docHtml = (d) => `
+    <div class="upload" data-doc="${d.key}">
+      <div><b>${esc(d.label)}${d.required ? ' <span class="req">*</span>' : ""}</b><small>${esc(d.hint)} · PDF أو صورة · حد أقصى ${C.MAX_FILE_MB} ميجا</small></div>
+      <label class="btn btn-ghost btn-sm">${d.multiple ? "إضافة صور" : "اختيار ملف"}<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" ${d.multiple ? "multiple" : ""} data-key="${d.key}"></label>
+      <div class="files"></div>
+    </div>`;
+  const docsHtml = C.documents.filter((d) => !EXP_DOCS.includes(d.key)).map(docHtml).join("");
+  const expDocsHtml = C.documents.filter((d) => EXP_DOCS.includes(d.key)).map(docHtml).join("");
   panes.push(`<h3>الخبرة وسابقة الأعمال</h3><p class="pane-sub">تُعد سابقة الأعمال أساس تقييم الشركة.</p>
   <div class="grid">
     ${field("years_experience", "سنوات الخبرة", { ph: "مثال: 10", attrs: 'inputmode="numeric" maxlength="2"' })}
@@ -117,17 +152,13 @@
     ${C.consultantGroups.map((g) => `<div style="font-size:.8rem;color:var(--muted);margin:10px 0 6px">${esc(g.group)}</div><div class="chips">${g.items.map((c) => `<label class="chip"><input type="checkbox" name="consultants" value="${esc(c)}"><span class="ltr">${esc(c)}</span></label>`).join("")}</div>`).join("")}
     <input class="input" style="margin-top:12px" type="text" name="other_consultants" id="f_other_consultants" placeholder="جهات أخرى غير مدرجة (افصل بينها بفاصلة)">
     <div class="err"></div></div>
-  <div class="field" data-f="past_clients" style="margin-top:22px"><span class="lbl">أهم العملاء والمشروعات<span class="en">Clients / projects</span></span>
+  <div class="field pastwork" data-f="past_clients" style="margin-top:26px"><span class="lbl">سابقة الأعمال <span class="req">*</span><span class="en">Track record</span></span>
+    <div class="hint" style="margin:0 0 12px">إلزامية: اكتب أهم المشروعات، أو ارفع ملف سابقة الأعمال، أو أضف رابطًا لها.</div>
     <div class="refs" id="refs"></div>
-    <div class="err"></div>
-    <button type="button" class="btn btn-ghost btn-sm" id="addRef" style="margin-top:12px">+ إضافة مشروع</button></div>`);
+    <button type="button" class="btn btn-ghost btn-sm" id="addRef" style="margin-top:12px">+ إضافة مشروع</button>
+    <div class="uploads" style="margin-top:16px">${expDocsHtml}</div>
+    <div class="err"></div></div>`);
 
-  const docsHtml = C.documents.map((d) => `
-    <div class="upload" data-doc="${d.key}">
-      <div><b>${esc(d.label)}${d.required ? ' <span class="req">*</span>' : ""}</b><small>${esc(d.hint)} · PDF أو صورة · حد أقصى ${C.MAX_FILE_MB} ميجا</small></div>
-      <label class="btn btn-ghost btn-sm">${d.multiple ? "إضافة صور" : "اختيار ملف"}<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" ${d.multiple ? "multiple" : ""} data-key="${d.key}"></label>
-      <div class="files"></div>
-    </div>`).join("");
 
   panes.push(`<h3>المستندات الرسمية</h3><p class="pane-sub">يتم ضغط الصور تلقائيًا قبل الرفع. المستندات متاحة لإدارة التعاقدات فقط.</p>
   <div class="grid">
@@ -177,6 +208,22 @@
     bar.classList.toggle("show", sel.length > 0);
     bar.textContent = sel.length ? `تم اختيار ${sel.length}: ${sel.join("، ")}` : "";
   }
+  function addCustomTrade(name) {
+    name = String(name || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (name.length < 2) return false;
+    const exist = $$('input[name="trades"]').find((i) => i.value.trim() === name);
+    if (exist) { exist.checked = true; exist.closest(".trade-group").open = true; updateTradeCounts(); return true; }
+    if ($$("#customChips .chip").length >= 10) { toast("الحد الأقصى 10 تصنيفات مضافة"); return false; }
+    const lab = document.createElement("label");
+    lab.className = "chip"; lab.dataset.trade = name;
+    lab.innerHTML = `<input type="checkbox" name="trades" value="${esc(name)}" checked><span>${esc(name)}</span>`;
+    $("#customChips").appendChild(lab);
+    $("#customGroup").hidden = false;
+    updateTradeCounts();
+    return true;
+  }
+  $("#addTrade").onclick = () => { if (addCustomTrade($("#newTrade").value)) { $("#newTrade").value = ""; $('.field[data-f="trades"]').classList.remove("invalid"); saveDraft(); } };
+  $("#newTrade").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#addTrade").click(); } });
   $("#tradeSearch").addEventListener("input", (e) => {
     const q = e.target.value.trim().toLowerCase();
     $$(".trade-group").forEach((g) => {
@@ -235,6 +282,7 @@
         } else files[key] = [out];
       }
       renderFiles(key);
+      if (EXP_DOCS.includes(key)) $('.field[data-f="past_clients"]').classList.remove("invalid");
     });
   });
 
@@ -258,7 +306,7 @@
       mobile: normPhone(val("mobile")), whatsapp: normPhone(val("whatsapp")), email: val("email").toLowerCase(),
       vendor_type: vt ? vt.value : "",
       trades: $$('input[name="trades"]:checked').map((i) => i.value),
-      other_trades: val("other_trades"),
+      other_trades: $$('#customChips input:checked').map((i) => i.value).join("، "),
       regions: $$('input[name="regions"]:checked').map((i) => i.value),
       certifications: $$('input[name="certifications"]:checked').map((i) => i.value),
       consultants: $$('input[name="consultants"]:checked').map((i) => i.value),
@@ -291,10 +339,10 @@
     let d = null;
     try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
     if (!d) { addRefRow(); return; }
-    ["company_name_ar","company_name_en","legal_form","established_year","governorate","address","website","contact_name","contact_title","mobile","whatsapp","email","other_trades","years_experience","staff_count","max_project_value","portfolio_link","other_consultants","cr_number","cr_expiry","tax_card_number","notes_from_vendor"]
+    ["company_name_ar","company_name_en","legal_form","established_year","governorate","address","website","contact_name","contact_title","mobile","whatsapp","email","years_experience","staff_count","max_project_value","portfolio_link","other_consultants","cr_number","cr_expiry","tax_card_number","notes_from_vendor"]
       .forEach((n) => { if (form.elements[n] && d[n] != null) form.elements[n].value = d[n]; });
     if (d.vendor_type) { const r = $(`input[name="vendor_type"][value="${d.vendor_type}"]`); if (r) r.checked = true; }
-    (d.trades || []).forEach((t) => $$('input[name="trades"]').forEach((i) => { if (i.value === t) i.checked = true; }));
+    (d.trades || []).forEach((t) => { const hit = $$('input[name="trades"]').find((i) => i.value === t); if (hit) hit.checked = true; else addCustomTrade(t); });
     (d.regions || []).forEach((t) => $$('input[name="regions"]').forEach((i) => { if (i.value === t) i.checked = true; }));
     (d.consultants || []).forEach((t) => $$('input[name="consultants"]').forEach((i) => { if (i.value === t) i.checked = true; }));
     (d.certifications || []).forEach((t) => $$('input[name="certifications"]').forEach((i) => { if (i.value === t) i.checked = true; }));
@@ -335,10 +383,12 @@
     }
     if (step === 1) {
       need("vendor_type", "اختر نوع الشركة");
-      if (!d.trades.length && !d.other_trades) errs.push(["trades", "اختر بندًا واحدًا على الأقل"]);
+      if (!d.trades.length) errs.push(["trades", "اختر تصنيفًا واحدًا على الأقل أو أضف تصنيفك"]);
     }
     if (step === 2) {
-      if (!d.past_clients.some((r) => r.client) && !d.consultants.length && !d.other_consultants) errs.push(["consultants", "اختر جهة إشراف واحدة على الأقل أو أضف عميلًا"]);
+      const hasWork = d.past_clients.some((r) => r.client && r.project) || files.profile.length || files.photos.length || /^https?:\/\/\S+\.\S+/.test(d.portfolio_link);
+      if (!hasWork) errs.push(["past_clients", "سابقة الأعمال إلزامية: اكتب مشروعًا واحدًا على الأقل (العميل والمشروع)، أو ارفع ملف سابقة الأعمال، أو أضف رابطًا."]);
+      if (d.portfolio_link && !/^https?:\/\/\S+\.\S+/.test(d.portfolio_link)) errs.push(["portfolio_link", "الرابط يجب أن يبدأ بـ https://"]);
     }
     if (step === 3) {
       need("cr_number"); need("tax_card_number");
@@ -372,10 +422,10 @@
         ${row("الاسم", d.company_name_ar + (d.company_name_en ? " – " + d.company_name_en : ""))}${row("الشكل القانوني", d.legal_form)}${row("المحافظة", d.governorate)}
         ${row("المسؤول", d.contact_name + (d.contact_title ? " – " + d.contact_title : ""))}${row("المحمول", d.mobile)}${row("البريد الإلكتروني", d.email)}</dl></div>
       <div class="review-sec"><h4>مجال العمل <button type="button" data-go="1">تعديل</button></h4><dl>
-        ${row("النوع", typeLabel(d.vendor_type))}${row("البنود", d.trades.join("، "))}${row("بنود أخرى", d.other_trades)}${row("المناطق", d.regions.join("، "))}</dl></div>
+        ${row("النوع", typeLabel(d.vendor_type))}${row("التصنيف", d.trades.join("، "))}${row("المناطق", d.regions.join("، "))}</dl></div>
       <div class="review-sec"><h4>الخبرة <button type="button" data-go="2">تعديل</button></h4><dl>
         ${row("سنوات الخبرة", d.years_experience)}${row("العمالة", d.staff_count)}${row("أكبر مشروع", d.max_project_value)}${row("الشهادات", d.certifications.join("، "))}${row("تحت إشراف", d.consultants.concat(d.other_consultants ? [d.other_consultants] : []).join("، "))}
-        ${row("العملاء", d.past_clients.map((r) => r.client + (r.project ? " (" + r.project + ")" : "")).join("، "))}</dl></div>
+        ${row("سابقة الأعمال (ملفات)", [files.profile.length ? "بروفايل" : "", files.photos.length ? files.photos.length + " صور" : "", d.portfolio_link ? "رابط" : ""].filter(Boolean).join("، "))}${row("العملاء", d.past_clients.map((r) => r.client + (r.project ? " (" + r.project + ")" : "")).join("، "))}</dl></div>
       <div class="review-sec"><h4>المستندات <button type="button" data-go="3">تعديل</button></h4><dl>
         ${row("السجل التجاري", d.cr_number)}${row("البطاقة الضريبية", d.tax_card_number)}${row("الملفات", docs)}</dl></div>`;
     $$("#review [data-go]").forEach((b) => (b.onclick = () => go(+b.dataset.go)));

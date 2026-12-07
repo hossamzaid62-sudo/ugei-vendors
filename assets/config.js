@@ -115,7 +115,7 @@ window.APP_CONFIG = {
     { key: "cr",      label: "السجل التجاري",          hint: "صورة واضحة للوجهين",          required: true,  multiple: false },
     { key: "tax",     label: "البطاقة الضريبية",        hint: "صورة واضحة للوجهين",             required: true,  multiple: false },
     { key: "vat",     label: "شهادة القيمة المضافة",    hint: "في حالة التسجيل",                    required: false, multiple: false },
-    { key: "profile", label: "بروفايل الشركة / سابقة الأعمال", hint: "إن تجاوز 10 ميجابايت يمكن إضافة رابط في خطوة الخبرة", required: false, multiple: false },
+    { key: "profile", label: "ملف سابقة الأعمال / بروفايل الشركة", hint: "إن تجاوز 10 ميجابايت أضف رابطًا في الخانة أعلاه", required: false, multiple: false },
     { key: "photos",  label: "صور من شغل سابق",         hint: "لحد 6 صور",                  required: false, multiple: true, max: 6 }
   ],
 
