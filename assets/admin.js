@@ -7,6 +7,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   const DOMAIN = (C.ADMIN_EMAIL_DOMAIN || "ugei.com.eg").toLowerCase();
   const allowed = (e) => String(e || "").trim().toLowerCase().endsWith("@" + DOMAIN);
+  const RECOVERY = /type=recovery/.test(location.hash + location.search);
   const sb = DEMO ? null : window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
 
   const STATUS = {
@@ -32,7 +33,19 @@
   /* ---------------- auth ---------------- */
   async function init() {
     if (DEMO) { $("#demoBanner").hidden = false; return; }
+    let recShown = false;
+    const showRecover = (u) => {
+      if (recShown) return; recShown = true;
+      $("#loginForm").hidden = true; $("#recoverForm").hidden = false;
+      $("#recEmail").textContent = (u && u.email) || ""; $("#rPass").focus();
+    };
+    sb.auth.onAuthStateChange((ev, session) => { if (ev === "PASSWORD_RECOVERY") showRecover(session && session.user); });
     const { data } = await sb.auth.getSession();
+    if (RECOVERY) {
+      if (data.session) showRecover(data.session.user);
+      else if (/error/.test(location.hash)) showErr("لينك استرجاع كلمة المرور انتهى أو اتستخدم قبل كده. اطلب لينك جديد.");
+      return;
+    }
     if (data.session) {
       if (!allowed(data.session.user.email)) { await sb.auth.signOut(); return; }
       user = data.session.user; await enter();
@@ -79,6 +92,74 @@
     $("#lPass").autocomplete = signupMode ? "new-password" : "current-password";
     $("#loginErr").hidden = true;
   };
+  /* ---------------- password ---------------- */
+  const pwMsg = (m) => {
+    m = String(m || "");
+    if (/should be different|same/i.test(m)) return "كلمة المرور الجديدة لازم تكون مختلفة عن القديمة.";
+    if (/too short|at least|weak/i.test(m)) return "كلمة المرور ضعيفة أو قصيرة. استخدم 8 حروف وأرقام على الأقل.";
+    if (/not in team/i.test(m)) return "الإيميل ده مش متضاف في الفريق.";
+    if (/not allowed/i.test(m)) return "مش مسموحلك تعمل العملية دي.";
+    if (/rate|seconds/i.test(m)) return "استنى شوية قبل ما تطلب تاني.";
+    return "حصلت مشكلة: " + m;
+  };
+  function checkPw(a, b) {
+    if (a.length < 8) return "كلمة المرور لازم تكون 8 حروف أو أرقام على الأقل.";
+    if (a !== b) return "كلمتا المرور غير متطابقتين.";
+    return "";
+  }
+  $("#forgotBtn").onclick = async () => {
+    const email = $("#lEmail").value.trim().toLowerCase();
+    if (!email) { $("#lEmail").focus(); return showErr("اكتب إيميلك الأول، وبعدين دوس \"نسيت كلمة المرور؟\""); }
+    if (!allowed(email)) return showErr("الدخول متاح لإيميلات @" + DOMAIN + " بس.");
+    if (DEMO) return showErr("في النسخة التجريبية مفيش إيميلات بتتبعت.", true);
+    const b = $("#forgotBtn"); b.disabled = true;
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: (C.PUBLIC_URL || location.origin + location.pathname.replace(/[^/]*$/, "")) + "admin.html" });
+    b.disabled = false;
+    if (error) return showErr(pwMsg(error.message));
+    showErr("لو الإيميل ده عنده حساب، هيوصله لينك لتعيين كلمة مرور جديدة خلال دقايق (بص في Spam كمان). لو ما وصلش، أي حد من فريق الإدارة يقدر يعيّنلك كلمة مرور من تاب \"الفريق\".", true);
+  };
+  $("#recoverForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = $("#recErr"); err.hidden = true;
+    const bad = checkPw($("#rPass").value, $("#rPass2").value);
+    if (bad) { err.textContent = bad; err.hidden = false; return; }
+    const btn = $("#recBtn"); btn.disabled = true;
+    const { data, error } = await sb.auth.updateUser({ password: $("#rPass").value });
+    btn.disabled = false;
+    if (error) { err.textContent = pwMsg(error.message); err.hidden = false; return; }
+    history.replaceState(null, "", location.pathname);
+    if (!allowed(data.user.email)) { await sb.auth.signOut(); return; }
+    user = data.user; toast("اتحفظت كلمة المرور الجديدة"); await enter();
+  });
+
+  let pwTarget = null; // null = حسابي، أو إيميل عضو في الفريق
+  function openPw(target) {
+    pwTarget = target || null;
+    $("#pwTitle").textContent = target ? "تعيين كلمة مرور لعضو في الفريق" : "تغيير كلمة المرور";
+    $("#pwSub").textContent = target || (user && user.email) || "";
+    $("#pwErr").hidden = true; $("#pwNew").value = ""; $("#pwNew2").value = "";
+    $("#pwModal").hidden = false; $("#pwNew").focus();
+  }
+  const closePw = () => { $("#pwModal").hidden = true; $("#pwNew").value = ""; $("#pwNew2").value = ""; };
+  $("#pwClose").onclick = closePw;
+  $("#pwModal").addEventListener("click", (e) => { if (e.target.id === "pwModal") closePw(); });
+  $("#myPw").onclick = () => openPw(null);
+  $("#pwForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = $("#pwErr"); err.hidden = true;
+    const pw = $("#pwNew").value, bad = checkPw(pw, $("#pwNew2").value);
+    if (bad) { err.textContent = bad; err.hidden = false; return; }
+    if (DEMO) { closePw(); return toast("عرض تجريبي: متحفظش حاجة"); }
+    const btn = $("#pwSave"); btn.disabled = true;
+    let res;
+    if (pwTarget) res = await sb.rpc("admin_set_password", { target_email: pwTarget, new_password: pw });
+    else res = await sb.auth.updateUser({ password: pw });
+    btn.disabled = false;
+    if (res.error) { err.textContent = pwMsg(res.error.message); err.hidden = false; return; }
+    const who = pwTarget; closePw();
+    toast(who ? (res.data === "created" ? "اتعمل حساب لـ " + who + " بكلمة المرور دي" : "اتغيرت كلمة المرور لـ " + who) : "اتغيرت كلمة المرور بتاعتك");
+  });
+
   $("#logout").onclick = async () => { if (DEMO) return toast("عرض تجريبي"); await sb.auth.signOut(); location.reload(); };
 
   async function enter() {
@@ -369,7 +450,8 @@
     }
     const me = (user && user.email || "").toLowerCase();
     $("#teamRows").innerHTML = team.map((a) => `<tr><td class="ltr">${esc(a.email)}</td><td>${esc(a.name || "")}</td><td>${fmtDate(a.created_at)}</td>
-      <td>${a.email.toLowerCase() === me ? '<span style="color:var(--muted);font-size:.8rem">إنت</span>' : `<button class="btn btn-ghost btn-sm" data-del="${esc(a.email)}">حذف</button>`}</td></tr>`).join("");
+      <td style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-setpw="${esc(a.email)}">تعيين كلمة مرور</button> ${a.email.toLowerCase() === me ? '<span style="color:var(--muted);font-size:.8rem">إنت</span>' : `<button class="btn btn-ghost btn-sm" data-del="${esc(a.email)}">حذف</button>`}</td></tr>`).join("");
+    $$("[data-setpw]").forEach((b) => (b.onclick = () => (b.dataset.setpw.toLowerCase() === me ? openPw(null) : openPw(b.dataset.setpw))));
     $$("[data-del]").forEach((b) => (b.onclick = async () => {
       if (!window.confirm || !confirm("حذف " + b.dataset.del + " من الفريق؟")) return;
       if (DEMO) { team = team.filter((x) => x.email !== b.dataset.del); return loadTeam(); }
@@ -389,7 +471,7 @@
       if (error) { err.textContent = /duplicate/i.test(error.message) ? "الإيميل ده موجود بالفعل في الفريق." : "محصلش إضافة: " + error.message; err.hidden = false; return; }
     }
     $("#tEmail").value = ""; $("#tName").value = "";
-    toast("اتضاف للفريق. فاضل يتعمله حساب بكلمة مرور.");
+    toast("اتضاف للفريق. دوس \"تعيين كلمة مرور\" جنبه عشان يقدر يدخل.");
     loadTeam();
   });
   $$("#tabs button[data-tab]").forEach((b) => { if (b.dataset.tab !== "qr") b.onclick = () => switchTab(b.dataset.tab); });
