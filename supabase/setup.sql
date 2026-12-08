@@ -46,7 +46,7 @@ create table if not exists public.contractors (
 
   contact_name      text not null,
   contact_title     text,
-  mobile            text not null,
+  mobile            text,
   whatsapp          text,
   email             text,
 
@@ -238,3 +238,59 @@ create policy "vendor docs admin delete" on storage.objects for delete to authen
 -- insert into public.admins (email, name) values
 --   ('hossam.eldeen@ugei.com.eg', 'Hossam Zayed')
 -- on conflict (email) do nothing;
+
+-- ===== تعيين كلمة مرور لعضو في الفريق (من لوحة الإدارة) =====
+-- أي أدمن مسجّل دخول يقدر يعيّن كلمة مرور لإيميل متضاف في جدول admins.
+-- لو الإيميل ملوش حساب، بيتعمله حساب مفعّل على طول.
+create or replace function public.admin_set_password(target_email text, new_password text)
+returns text
+language plpgsql
+security definer
+set search_path = public, auth, extensions
+as $$
+declare
+  em  text := lower(trim(target_email));
+  uid uuid;
+begin
+  if not public.is_admin() then
+    raise exception 'not allowed';
+  end if;
+  if em not like '%@ugei.com.eg' then
+    raise exception 'domain not allowed';
+  end if;
+  if not exists (select 1 from public.admins where lower(email) = em) then
+    raise exception 'not in team';
+  end if;
+  if length(coalesce(new_password, '')) < 8 then
+    raise exception 'password too short';
+  end if;
+
+  select id into uid from auth.users where lower(email) = em;
+
+  if uid is not null then
+    update auth.users
+       set encrypted_password = extensions.crypt(new_password, extensions.gen_salt('bf')),
+           email_confirmed_at = coalesce(email_confirmed_at, now()),
+           updated_at = now()
+     where id = uid;
+    return 'updated';
+  end if;
+
+  uid := gen_random_uuid();
+  insert into auth.users (instance_id, id, aud, role, email, encrypted_password,
+                          email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+                          created_at, updated_at, confirmation_token, recovery_token,
+                          email_change_token_new, email_change)
+  values ('00000000-0000-0000-0000-000000000000', uid, 'authenticated', 'authenticated', em,
+          extensions.crypt(new_password, extensions.gen_salt('bf')),
+          now(), '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb,
+          now(), now(), '', '', '', '');
+  insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+  values (uid::text, uid, jsonb_build_object('sub', uid::text, 'email', em, 'email_verified', true),
+          'email', now(), now(), now());
+  return 'created';
+end;
+$$;
+
+revoke all on function public.admin_set_password(text, text) from public, anon;
+grant execute on function public.admin_set_password(text, text) to authenticated;
