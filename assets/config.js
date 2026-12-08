@@ -13,7 +13,7 @@ window.APP_CONFIG = {
   ADMIN_EMAIL_DOMAIN: "ugei.com.eg",
 
   /* 2) لينك صفحة التسجيل بعد الرفع (للـ QR). لو فاضي بياخد لينك الصفحة الحالية. */
-  PUBLIC_URL: "https://hossamzaid62-sudo.github.io/ugei-vendors/",
+  PUBLIC_URL: "https://ugei-eg.github.io/vendors/",
 
   /* 3) بيانات الشركة */
   company: {
