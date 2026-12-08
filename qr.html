@@ -7,7 +7,7 @@
 <title>QR | UGEI Contractors &amp; Suppliers Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Montserrat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Montserrat:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=11">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
@@ -60,13 +60,23 @@
   const cur = () => $("#url").value.trim() || defUrl;
 
   function drawQR(canvas, text, px, margin) {
-    const q = qrcode(0, "M"); q.addData(unescape(encodeURIComponent(text))); q.make();
+    const q = qrcode(0, "H"); q.addData(unescape(encodeURIComponent(text))); q.make();
     const n = q.getModuleCount(), cell = Math.floor(px / (n + margin * 2)), size = cell * (n + margin * 2);
     canvas.width = canvas.height = size;
     const x = canvas.getContext("2d");
     x.fillStyle = "#fff"; x.fillRect(0, 0, size, size);
     x.fillStyle = "#14181e";
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+    // شارة UGEI في النص (تصحيح الأخطاء H بيستحمل التغطية دي)
+    const bm = Math.round(n * 0.3) | 1, bw = bm * cell, bh = Math.round(bm * 0.56) * cell;
+    const bx = (size - bw) / 2, by = (size - bh) / 2;
+    x.fillStyle = "#fff"; x.fillRect(bx, by, bw, bh);
+    x.strokeStyle = "#b8913a"; x.lineWidth = Math.max(1, cell * 0.35); x.strokeRect(bx + cell * 0.6, by + cell * 0.6, bw - cell * 1.2, bh - cell * 1.2);
+    x.fillStyle = "#c8141d"; x.textAlign = "center"; x.textBaseline = "middle";
+    let fs = bh * 0.62; x.font = "800 " + fs + "px Montserrat, Arial, sans-serif";
+    const tw = x.measureText("UGEI").width, maxw = bw - cell * 3; if (tw > maxw) { fs *= maxw / tw; x.font = "800 " + fs + "px Montserrat, Arial, sans-serif"; }
+    x.fillText("UGEI", size / 2, size / 2 + fs * 0.04);
+    x.textAlign = "start"; x.textBaseline = "alphabetic";
     return canvas;
   }
   function render() {
@@ -86,7 +96,7 @@
   const SER = '"Cormorant Garamond", Georgia, serif', EN = 'Montserrat, Arial, sans-serif';
   const TRADES = ["Flooring", "Cladding", "Wooden Works", "Gypsum & Ceilings", "Partitions", "Aluminium & Glass", "Marble", "Painting", "MEP", "Lighting", "Furniture", "Metal Works"];
   async function fontsReady() {
-    try { await Promise.all(['italic 500 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"', '600 40px Montserrat', '500 40px Montserrat', '700 40px Montserrat'].map((f) => document.fonts.load(f))); await document.fonts.ready; } catch (e) {}
+    try { await Promise.all(['italic 500 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"', '600 40px Montserrat', '500 40px Montserrat', '700 40px Montserrat', '800 40px Montserrat'].map((f) => document.fonts.load(f))); await document.fonts.ready; } catch (e) {}
   }
   function spaced(x, text, cx, y, sp) { // centered letter-spaced text
     const chars = [...text]; let w = 0; chars.forEach((c) => (w += x.measureText(c).width + sp)); w -= sp;
