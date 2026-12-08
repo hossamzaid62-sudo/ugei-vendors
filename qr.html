@@ -94,7 +94,7 @@
 
   /* ---------- A4 luxury poster @300dpi ---------- */
   const SER = '"Cormorant Garamond", Georgia, serif', EN = 'Montserrat, Arial, sans-serif';
-  const TRADES = ["Flooring", "Cladding", "Wooden Works", "Gypsum & Ceilings", "Partitions", "Aluminium & Glass", "Marble", "Painting", "MEP", "Lighting", "Furniture", "Metal Works"];
+  const TRADES = ["Concrete Works", "Flooring", "Finishes", "Glass & Facades", "Cladding", "Wooden Works", "Gypsum & Ceilings", "Marble & Stone", "MEP", "Lighting", "Furniture", "Metal Works"];
   async function fontsReady() {
     try { await Promise.all(['italic 500 100px "Cormorant Garamond"', '500 100px "Cormorant Garamond"', '600 40px Montserrat', '500 40px Montserrat', '700 40px Montserrat', '800 40px Montserrat'].map((f) => document.fonts.load(f))); await document.fonts.ready; } catch (e) {}
   }
@@ -133,7 +133,7 @@
       x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
       x.drawImage(lg, (W - w) / 2, 340, w, h);
     } catch (e) {}
-    x.fillStyle = "#d9b867"; x.font = "600 46px " + EN; spaced(x, "FIT-OUT DIVISION", W / 2, 710, 26);
+    x.fillStyle = "#d9b867"; x.font = "600 40px " + EN; spaced(x, "ALL CONSTRUCTION WORKS  ·  FIT-OUT", W / 2, 710, 16);
     // tagline
     x.font = "italic 500 300px " + SER; const t1 = "Investing"; const w1 = x.measureText(t1).width;
     x.font = "500 300px " + SER; const t2 = " in Trust"; const w2 = x.measureText(t2).width;
@@ -222,7 +222,7 @@
     x.textAlign = "center";
     x.fillStyle = "#d9b867"; x.fillRect(W / 2 - 80, 440, 160, 2);
     x.fillStyle = "#fff"; x.font = "500 64px " + SER; x.fillText("Contractors & Suppliers Registration", W / 2, 525);
-    x.fillStyle = "#cfd5dc"; x.font = "600 17px " + EN; x.letterSpacing = "3px"; x.fillText("FLOORING · CLADDING · WOODEN WORKS · GYPSUM · MEP · LIGHTING", W / 2, 578); x.letterSpacing = "0px";
+    x.fillStyle = "#cfd5dc"; x.font = "600 17px " + EN; x.letterSpacing = "3px"; x.fillText("CONCRETE · FLOORING · FINISHES · GLASS & FACADES · MEP · FIT-OUT", W / 2, 578); x.letterSpacing = "0px";
     // qr
     const q = drawQR(document.createElement("canvas"), cur(), 460, 2);
     const qx = (W - 460) / 2, qy = 640;
