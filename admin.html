@@ -27,6 +27,12 @@
   .tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--ink-2);font-size:.9rem}
   .tabs button.active{background:var(--ink);color:#fff}
   .who{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+  .linkbtn{display:block;width:100%;margin-top:10px;border:0;background:none;color:var(--muted);font-size:.85rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .pw-modal{position:fixed;inset:0;z-index:80;background:rgba(18,22,27,.55);display:grid;place-items:center;padding:16px}
+  .pw-modal[hidden]{display:none}
+  .pw-box{position:relative;background:#fff;border-top:3px solid var(--gold);border-radius:4px;padding:28px;width:min(420px,100%);box-shadow:var(--shadow)}
+  .pw-box h3{margin:0;font-size:1.2rem}
+  .pw-box .d-close{position:absolute;top:10px;inset-inline-end:12px}
   .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
   .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:pointer}
   .kpi b{display:block;font-size:1.7rem;line-height:1.2}
@@ -116,7 +122,15 @@
       <div class="field" id="pass2Wrap" hidden><label for="lPass2">تأكيد كلمة المرور</label><input id="lPass2" type="password" autocomplete="new-password" minlength="8"></div>
       <button class="btn btn-primary" style="width:100%" id="loginBtn">دخول</button>
       <button type="button" id="modeBtn" style="display:block;width:100%;margin-top:12px;border:0;background:none;color:var(--brand);font-weight:600;cursor:pointer">أول مرة؟ إنشاء حساب وتعيين كلمة مرور</button>
+      <button type="button" id="forgotBtn" class="linkbtn">نسيت كلمة المرور؟</button>
       <a href="index.html" style="display:block;text-align:center;margin-top:14px;font-size:.85rem;color:var(--muted)">تسجيل مقاول / مورد بدلًا من ذلك ←</a>
+    </form>
+    <form id="recoverForm" hidden>
+      <div class="alert alert-info">اكتب كلمة المرور الجديدة لحسابك <bdi dir="ltr" id="recEmail"></bdi></div>
+      <div class="alert alert-err" id="recErr" hidden></div>
+      <div class="field"><label for="rPass">كلمة المرور الجديدة</label><input id="rPass" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="rPass2">تأكيد كلمة المرور</label><input id="rPass2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn btn-primary" style="width:100%" id="recBtn">حفظ كلمة المرور والدخول</button>
     </form>
   </div>
 </div>
@@ -132,7 +146,7 @@
         <button data-tab="team">الفريق</button>
         <button data-tab="qr" onclick="window.open('qr.html','_blank')">QR</button>
       </nav>
-      <div class="who"><span id="whoEmail" class="ltr"></span><button class="btn btn-ghost btn-sm" id="logout">خروج</button></div>
+      <div class="who"><span id="whoEmail" class="ltr"></span><button class="btn btn-ghost btn-sm" id="myPw">كلمة المرور</button><button class="btn btn-ghost btn-sm" id="logout">خروج</button></div>
     </div>
   </header>
 
@@ -184,15 +198,26 @@
       </form>
       <div class="alert alert-err" id="teamErr" hidden></div>
       <div class="tbl-wrap"><table class="list" style="min-width:0"><thead><tr><th>الإيميل</th><th>الاسم</th><th>تاريخ الإضافة</th><th></th></tr></thead><tbody id="teamRows"></tbody></table></div>
-      <div class="review-box" style="margin-top:18px;font-size:.92rem">
-        <b>بعد إضافة الإيميل، الشخص محتاج حساب بكلمة مرور. طريقتين:</b>
-        <ol style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9">
-          <li>من Supabase: <a href="https://supabase.com/dashboard/project/qdobcwbmqrcdhimucdad/auth/users" target="_blank" rel="noopener">Authentication ← Users</a> ← Add user ← Create new user ← نفس الإيميل وكلمة مرور ← علّم Auto confirm user ← Create user.</li>
-          <li>أو هو بنفسه من صفحة الدخول ← "أول مرة؟ إنشاء حساب" (يشتغل بس لو "Allow new users to sign up" مفعّل و"Confirm email" مقفول في Supabase).</li>
-        </ol>
+      <div class="review-box" style="margin-top:18px;font-size:.92rem;line-height:1.9">
+        <b>إزاي العضو الجديد يدخل؟</b><br>
+        بعد ما تضيف الإيميل، دوس <b>"تعيين كلمة مرور"</b> جنبه واكتب له كلمة مرور، وبلّغه بيها. الحساب بيتعمل ويتفعّل على طول، وهو يقدر يغيّرها بعد كده من زرار "كلمة المرور" فوق.<br>
+        نفس الزرار تستخدمه لو حد من الفريق نسي كلمة المرور بتاعته.
       </div>
     </section>
   </main>
+</div>
+
+<div class="pw-modal" id="pwModal" hidden>
+  <form class="pw-box" id="pwForm">
+    <button type="button" class="d-close" id="pwClose" aria-label="إغلاق">×</button>
+    <h3 id="pwTitle">تغيير كلمة المرور</h3>
+    <p id="pwSub" class="ltr" style="color:var(--muted);font-size:.85rem;margin:2px 0 14px"></p>
+    <div class="alert alert-err" id="pwErr" hidden></div>
+    <div class="field"><label for="pwNew">كلمة المرور الجديدة</label><input id="pwNew" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="field"><label for="pwNew2">تأكيد كلمة المرور</label><input id="pwNew2" type="password" autocomplete="new-password" minlength="8" required></div>
+    <p style="font-size:.8rem;color:var(--muted);margin:-4px 0 14px">8 حروف أو أرقام على الأقل.</p>
+    <button class="btn btn-primary" style="width:100%" id="pwSave">حفظ</button>
+  </form>
 </div>
 
 <div class="drawer-bg" id="drawerBg"></div>
@@ -205,6 +230,6 @@
 <script src="assets/config.js?v=10"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="assets/admin.js?v=10"></script>
+<script src="assets/admin.js?v=11"></script>
 </body>
 </html>
