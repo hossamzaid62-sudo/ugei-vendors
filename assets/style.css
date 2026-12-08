@@ -118,20 +118,26 @@ button,input,select,textarea{font:inherit;color:inherit}
 #intro .box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s,transform .7s}
 #intro .kick{font-family:var(--font-en);font-size:.68rem;text-transform:uppercase;color:var(--gold-2);letter-spacing:1.2em;opacity:0;animation:kick 1.6s cubic-bezier(.2,.7,.2,1) .2s forwards;margin-bottom:26px;direction:ltr}
 @keyframes kick{to{opacity:1;letter-spacing:.5em}}
-#intro .logo-wrap{position:relative;display:inline-block;background:#fff;padding:16px 26px;opacity:0;transform:translateY(14px) scale(.97);animation:fi 1s cubic-bezier(.2,.7,.2,1) .55s forwards;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
-#intro .logo-wrap img{height:clamp(46px,8vw,70px);display:block}
+#intro .logo-wrap{position:relative;display:inline-block;background:#fff;padding:20px 34px;opacity:0;transform:translateY(14px) scale(.97);animation:fi 1s cubic-bezier(.2,.7,.2,1) .55s forwards,lpulse 1.3s cubic-bezier(.4,0,.2,1) 1.7s;box-shadow:0 24px 70px rgba(0,0,0,.5);overflow:hidden}
+@keyframes lpulse{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+#intro .logo-wrap img{height:clamp(64px,12vw,112px);display:block}
 #intro .shine{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-18deg);animation:shine 1.3s ease 1.5s forwards}
 @keyframes shine{to{left:130%}}
-#intro .tg{font-family:var(--font-display);font-size:clamp(2.2rem,6vw,4rem);font-weight:500;line-height:1;margin-top:34px;opacity:0;animation:fi 1.1s ease 1.25s forwards;direction:ltr}
+#intro .tg{font-family:var(--font-display);font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:500;line-height:1;margin-top:34px;opacity:0;animation:fi 1.1s ease 1.25s forwards;direction:ltr}
 #intro .tg span{font-style:italic;color:var(--gold-2)}
 #intro .rule{width:0;height:1px;background:var(--gold-2);margin:24px 0 18px;animation:grow 1s cubic-bezier(.6,0,.2,1) 1.8s forwards}
 @keyframes grow{to{width:140px}}
 #intro .nm{font-family:var(--font-en);font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:#cfd5dc;opacity:0;animation:fi .9s ease 2.05s forwards;direction:ltr}
 #intro .ar{margin-top:12px;font-family:var(--font-display);font-style:italic;font-size:clamp(1rem,2vw,1.25rem);letter-spacing:.02em;direction:ltr;color:#e8d7a6;opacity:0;animation:fi .9s ease 2.3s forwards}
-#intro .skip{position:absolute;bottom:4vh;inset-inline-start:6vw;background:none;border:0;color:#9aa4ae;font:inherit;font-size:.8rem;cursor:pointer;opacity:0;animation:fi .6s ease 1s forwards;z-index:2}
-#intro .skip:hover{color:#fff}
+#intro .langs{margin-top:34px;opacity:0;animation:fi .9s ease 2.9s forwards;display:flex;flex-direction:column;align-items:center;gap:14px}
+#intro .langs small{font-family:var(--font-en);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:#9aa4ae}
+#intro .langs>div{display:flex;gap:14px;direction:ltr}
+#intro .langs button{min-width:150px;padding:13px 26px;background:rgba(10,13,17,.35);border:1px solid rgba(217,184,103,.7);color:#fff;font-family:var(--font-en);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+#intro .langs button[data-lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:1rem;text-transform:none}
+#intro .langs button:hover,#intro .langs button:focus-visible{background:var(--gold-2);color:#14181e;border-color:var(--gold-2);outline:none}
+@media (max-width:480px){#intro .langs button{min-width:128px;padding:12px 18px}}
 #intro.out .box{opacity:0;transform:scale(.97)}
-#intro.out .ifr,#intro.out .skip,#intro.out::after{opacity:0}
+#intro.out .ifr,#intro.out::after{opacity:0}
 #intro.out .half.top{transform:translateY(-100%)}
 #intro.out .half.bot{transform:translateY(100%)}
 #intro.done{display:none}
@@ -384,3 +390,22 @@ footer.site .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);pa
 @media (max-width:600px){.gate{grid-template-columns:1fr}}
 
 body.intro-on .hero .fade-in,body.intro-on .display .w,body.intro-on .hero .bg{animation-play-state:paused}
+
+/* first-grade badge + stats */
+.grade-badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:8px 16px 8px 14px;border:1px solid rgba(217,184,103,.65);background:rgba(10,13,17,.35);font-family:var(--font-en);font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);direction:ltr}
+.grade-badge svg{width:16px;height:16px;fill:var(--gold-2)}
+.hero .copy{display:flex;flex-direction:column;align-items:flex-end}
+.hero .copy>*{align-self:stretch}.hero .copy>.grade-badge{align-self:flex-end}
+.stat.grade b sup{font-size:.45em;vertical-align:super;margin-inline-start:2px;font-style:italic}
+.nav .lang-btn{font-family:var(--font-en);font-size:.78rem;letter-spacing:.08em;border:1px solid rgba(217,184,103,.55)}
+@media (max-width:760px){.nav a.lang-btn{display:inline-block}}
+/* English (LTR) mode */
+html[lang="en"] .display,html[lang="en"] .stat b,html[lang="en"] .stat span{text-align:left}
+html[lang="en"] .hero .copy{align-items:flex-start}html[lang="en"] .hero .copy>.grade-badge{align-self:flex-start}
+html[lang="en"] .nav .lang-btn{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:.9rem}
+html[lang="en"] .gate-card{padding:22px 56px 22px 24px}
+html[lang="en"] .gate-card small{text-align:left}
+@media (max-width:520px){
+  .grade-badge{font-size:.58rem;letter-spacing:.14em;padding:7px 12px}
+  .topbar .brand small{display:none}
+}
