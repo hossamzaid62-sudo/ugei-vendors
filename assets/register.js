@@ -503,6 +503,7 @@
   $("#prevBtn").onclick = () => show(Math.max(0, cur - 1));
   $("#nextBtn").onclick = () => { if (cur < STEPS.length - 1) go(cur + 1); else submit(); };
   $("#prevBtn").style.visibility = "hidden";
+  $("#nextBtn").textContent = L("التالي", "Next");
 
   /* ---------------- submit ---------------- */
   const sb = DEMO ? null : window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
