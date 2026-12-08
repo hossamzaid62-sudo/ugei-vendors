@@ -20,7 +20,7 @@ window.APP_CONFIG = {
     short: "UGEI",
     nameEn: "United Group for Engineering & Investments",
     nameAr: "المجموعة المتحدة للهندسة والاستثمار",
-    division: "Fit-Out Division",
+    division: "All Construction Works · Fit-Out",
     tagline: "Investing in Trust",
     motto: "Built on Expertise. Driven by Values.",
     logo: "assets/logo.png",
@@ -34,9 +34,12 @@ window.APP_CONFIG = {
     addressUnit: "Cairo Business Park, Building K25, Units 36A & 36B",
     hours: "الأحد – الخميس، 8:00 ص – 5:30 م",
     years: "+20",
+    projectsCount: 170,
+    isoCount: 4,
+    grade: { en: "First-Grade Classified Contractor", ar: "مقاول مصنّف فئة أولى" },
     about:
       "We do not just provide services; we build long-lasting partnerships through resourceful engineering and professional credibility. " +
-      "Backed by more than two decades in the field, UGEI stands at the forefront of the commercial and industrial office fit-out sector in Egypt.",
+      "Backed by more than two decades in the field and over 170 completed projects, UGEI is a First-Grade classified contractor delivering construction and fit-out works across Egypt, from structure and facades to finishes, MEP and furniture.",
     about2:
       "Guided by a veteran management team, we act as a single point of accountability for our clients, from design through delivery to facility management. " +
       "Our standards are only as strong as the contractors and suppliers who build with us.",
@@ -48,7 +51,7 @@ window.APP_CONFIG = {
     ],
     lifecycle: [
       { en: "Design Consultancy", text: "Translating the client's vision into a technically precise design: operational and budget alignment, architectural zoning, detailed specifications, material sampling and bespoke lighting plans." },
-      { en: "Fit-Out Projects", text: "End-to-end delivery under one roof: construction management of programme, site progress and payment certificates, full MEP and light-current works, and high-standard finishing for partitions, walls, floors and ceilings." },
+      { en: "Construction & Fit-Out", text: "End-to-end delivery under one roof: concrete and civil works, facades and glazing, full MEP and light-current works, and high-standard finishing for partitions, walls, floors and ceilings, managed through programme, site progress and payment certificates." },
       { en: "Office Furniture & Joinery", text: "Bespoke joinery, doors, cladding and wooden partitions engineered to match the fit-out, alongside custom-made and imported furniture sourced from premium local and international manufacturers." },
       { en: "Facility Management", text: "Lifecycle asset protection and operational support after handover, keeping every space performing the way it was designed to." }
     ],
@@ -77,13 +80,15 @@ window.APP_CONFIG = {
   /* 4) البنود — نفس أسماء البنود في شيت المقاولين بتاع الشركة (47 بند).
         التقسيم لمجموعات للعرض بس. اسم البند هو اللي بيتحفظ، فلو غيرته غيّره في الشيت كمان. */
   tradeGroups: [
-    { group: "توريدات", items: ["توريدات عمومية", "أعمال التوريدات - مبانى - سيراميك - قراميط"] },
-    { group: "أعمال مدنية وتشطيبات", items: ["اعمال خرسانات", "أعمال العزل", "أعمال الدهانات", "اعمال ورق حائط", "أعمال الكرنيش و GRC", "أعمال تجاليد الموزاييك", "اعمال اسفلت", "اعمال الجراجات"] },
-    { group: "أرضيات ورخام", items: ["أعمال الرخام", "أرضيات خشبية باركية - HPL - HDF", "أعمال موكيت", "شركات ارضيات ملاعب"] },
-    { group: "جبس وقواطيع وزجاج", items: ["أعمال الجبسية", "أعمال قواطيع", "أعمال قواطيع الحمامات", "أعمال السيكوريت", "أعمال فيلم الحماية"] },
+    { group: "أعمال إنشائية ومدنية", items: ["اعمال خرسانات", "أعمال الحفر والردم", "أعمال المباني (طوب وبلوك)", "أعمال المحارة", "أعمال الهياكل المعدنية (Steel Structure)", "أعمال الهدم والإزالة", "أعمال العزل", "اعمال اسفلت", "اعمال الجراجات"] },
+    { group: "أرضيات ورخام", items: ["أعمال الرخام", "أعمال السيراميك والبورسلين", "أرضيات خشبية باركية - HPL - HDF", "أعمال موكيت", "أعمال الأرضيات الإيبوكسي", "أعمال الأرضيات المرفوعة (Raised Floor)", "شركات ارضيات ملاعب"] },
+    { group: "تشطيبات", items: ["أعمال الدهانات", "اعمال ورق حائط", "أعمال الكرنيش و GRC", "أعمال تجاليد الموزاييك"] },
+    { group: "زجاج وواجهات", items: ["أعمال الواجهات الزجاجية (Curtain Wall)", "أعمال الواجهات الحجرية", "Aluminum Clading", "أعمال الالمونيوم", "أعمال السيكوريت", "أعمال فيلم الحماية", "أعمال فواصل الاكسسوارات وكاسرات الشمس"] },
+    { group: "جبس وقواطيع", items: ["أعمال الجبسية", "أعمال قواطيع", "أعمال قواطيع الحمامات"] },
     { group: "نجارة وأثاث", items: ["أعمال الخشبية", "أعمال الفرش", "أعمال Lockers", "أعمال الكوريان", "أعمال تجهيزات المطابخ", "اعمال الستائر"] },
-    { group: "ألومنيوم ومعادن", items: ["أعمال الالمونيوم", "Aluminum Clading", "أعمال الاستنليس ستيل", "أعمال الحديد", "أعمال الابواب الحديد", "أبواب حماية منزلقة", "أعمال فواصل الاكسسوارات وكاسرات الشمس"] },
-    { group: "كهروميكانيكال (MEP)", items: ["MEP", "أعمال الإضاءة (Lighting)", "أعمال الاسنسير", "اعمال الغلايات والمغسلة"] },
+    { group: "معادن وأبواب", items: ["أعمال الاستنليس ستيل", "أعمال الحديد", "أعمال الابواب الحديد", "أبواب حماية منزلقة"] },
+    { group: "كهروميكانيكال (MEP)", items: ["MEP", "أعمال الكهرباء", "أعمال التكييف والتهوية (HVAC)", "أعمال الصحي والصرف", "أعمال مكافحة الحريق", "أعمال التيار الخفيف", "أعمال الإضاءة (Lighting)", "أعمال الاسنسير", "اعمال الغلايات والمغسلة"] },
+    { group: "توريدات", items: ["توريدات عمومية", "أعمال التوريدات - مبانى - سيراميك - قراميط"] },
     { group: "أعمال خارجية ومتخصصة", items: ["Landscape", "أعمال الزرع", "أعمال حمام السباحة", "Tent Works", "GYM & SPA Equipment", "اعمال عزل رصاص لغرف الاشعة", "اعمال متخصصة سفارات"] },
     { group: "متنوعة", items: ["أعمال الاكريليك واللافتات", "أعمال اكسسوارات", "أعمال المتنوعة"] }
   ],
@@ -95,10 +100,10 @@ window.APP_CONFIG = {
   ],
 
   vendorTypes: [
-    { value: "subcontractor", label: "مقاول باطن (مصنعية / تنفيذ)" },
-    { value: "supply_install", label: "مقاول توريد وتركيب" },
-    { value: "supplier", label: "مورد خامات / معدات" },
-    { value: "manufacturer", label: "مصنع / ورشة تصنيع" }
+    { value: "subcontractor", label: "مقاول باطن (مصنعية / تنفيذ)", en: "Subcontractor (labour / execution)" },
+    { value: "supply_install", label: "مقاول توريد وتركيب", en: "Supply & install contractor" },
+    { value: "supplier", label: "مورد خامات / معدات", en: "Materials / equipment supplier" },
+    { value: "manufacturer", label: "مصنع / ورشة تصنيع", en: "Factory / workshop" }
   ],
   /* لأنواع مش بتظهر في الفورم (زي الشركات المستوردة من الشيت) */
   extraTypeLabels: { unclassified: "غير محدد" },
@@ -118,14 +123,54 @@ window.APP_CONFIG = {
 
   /* المستندات المطلوبة. required = إجباري */
   documents: [
-    { key: "cr",      label: "السجل التجاري",          hint: "صورة واضحة للوجهين",          required: true,  multiple: false },
-    { key: "tax",     label: "البطاقة الضريبية",        hint: "صورة واضحة للوجهين",             required: true,  multiple: false },
-    { key: "vat",     label: "شهادة القيمة المضافة",    hint: "في حالة التسجيل",                    required: false, multiple: false },
-    { key: "profile", label: "ملف سابقة الأعمال / بروفايل الشركة", hint: "إن تجاوز 10 ميجابايت أضف رابطًا في الخانة أعلاه", required: false, multiple: false },
-    { key: "photos",  label: "صور من شغل سابق",         hint: "لحد 6 صور",                  required: false, multiple: true, max: 6 }
+    { key: "cr",      label: "السجل التجاري",          hint: "صورة واضحة للوجهين",          en: "Commercial Register", hint_en: "Clear copy of both sides", required: true,  multiple: false },
+    { key: "tax",     label: "البطاقة الضريبية",        hint: "صورة واضحة للوجهين",             en: "Tax Card", hint_en: "Clear copy of both sides", required: true,  multiple: false },
+    { key: "vat",     label: "شهادة القيمة المضافة",    hint: "في حالة التسجيل",                    en: "VAT Certificate", hint_en: "If registered", required: false, multiple: false },
+    { key: "profile", label: "ملف سابقة الأعمال / بروفايل الشركة", hint: "إن تجاوز 10 ميجابايت أضف رابطًا في الخانة أعلاه", en: "Company profile / track record", hint_en: "If over 10 MB, add a link in the field above", required: false, multiple: false },
+    { key: "photos",  label: "صور من شغل سابق",         hint: "لحد 6 صور",                  en: "Photos of past work", hint_en: "Up to 6 photos", required: false, multiple: true, max: 6 }
   ],
 
   certifications: ["ISO 9001", "ISO 45001", "ISO 14001", "لا يوجد"],
+
+  /* الترجمة الإنجليزية للقوائم (القيمة اللي بتتحفظ بتفضل بالعربي) */
+  EN: {
+    "أعمال إنشائية ومدنية": "Civil & Structural Works", "أرضيات ورخام": "Flooring & Marble", "تشطيبات": "Finishes",
+    "زجاج وواجهات": "Glass & Facades", "جبس وقواطيع": "Gypsum & Partitions", "نجارة وأثاث": "Joinery & Furniture",
+    "معادن وأبواب": "Metal Works & Doors", "كهروميكانيكال (MEP)": "MEP", "توريدات": "Supplies",
+    "أعمال خارجية ومتخصصة": "External & Specialist Works", "متنوعة": "Miscellaneous",
+    "اعمال خرسانات": "Concrete Works", "أعمال الحفر والردم": "Excavation & Backfilling", "أعمال المباني (طوب وبلوك)": "Masonry (Brick & Block)",
+    "أعمال المحارة": "Plastering", "أعمال الهياكل المعدنية (Steel Structure)": "Steel Structure", "أعمال الهدم والإزالة": "Demolition & Removal",
+    "أعمال العزل": "Insulation & Waterproofing", "اعمال اسفلت": "Asphalt Works", "اعمال الجراجات": "Car Park Works",
+    "أعمال الرخام": "Marble Works", "أعمال السيراميك والبورسلين": "Ceramic & Porcelain Tiling", "أرضيات خشبية باركية - HPL - HDF": "Wooden Flooring (Parquet / HPL / HDF)",
+    "أعمال موكيت": "Carpet Works", "أعمال الأرضيات الإيبوكسي": "Epoxy Flooring", "أعمال الأرضيات المرفوعة (Raised Floor)": "Raised Access Flooring",
+    "شركات ارضيات ملاعب": "Sports Flooring", "أعمال الدهانات": "Painting Works", "اعمال ورق حائط": "Wallpaper Works",
+    "أعمال الكرنيش و GRC": "Cornices & GRC", "أعمال تجاليد الموزاييك": "Mosaic Cladding",
+    "أعمال الواجهات الزجاجية (Curtain Wall)": "Glass Facades (Curtain Wall)", "أعمال الواجهات الحجرية": "Stone Facades", "Aluminum Clading": "Aluminium Cladding",
+    "أعمال الالمونيوم": "Aluminium Works", "أعمال السيكوريت": "Tempered Glass (Securit)", "أعمال فيلم الحماية": "Glass Films",
+    "أعمال فواصل الاكسسوارات وكاسرات الشمس": "Louvres & Sun Breakers", "أعمال الجبسية": "Gypsum & Ceilings", "أعمال قواطيع": "Partitions",
+    "أعمال قواطيع الحمامات": "Toilet Cubicles", "أعمال الخشبية": "Wooden Works & Joinery", "أعمال الفرش": "Furniture",
+    "أعمال Lockers": "Lockers", "أعمال الكوريان": "Corian Works", "أعمال تجهيزات المطابخ": "Kitchen Equipment", "اعمال الستائر": "Curtains & Blinds",
+    "أعمال الاستنليس ستيل": "Stainless Steel Works", "أعمال الحديد": "Steel / Metal Works", "أعمال الابواب الحديد": "Steel Doors",
+    "أبواب حماية منزلقة": "Sliding Security Doors", "MEP": "MEP (General)", "أعمال الكهرباء": "Electrical Works",
+    "أعمال التكييف والتهوية (HVAC)": "HVAC", "أعمال الصحي والصرف": "Plumbing & Drainage", "أعمال مكافحة الحريق": "Fire Fighting",
+    "أعمال التيار الخفيف": "Light Current / ELV", "أعمال الإضاءة (Lighting)": "Lighting", "أعمال الاسنسير": "Elevators",
+    "اعمال الغلايات والمغسلة": "Boilers & Laundry", "توريدات عمومية": "General Supplies", "أعمال التوريدات - مبانى - سيراميك - قراميط": "Building Materials Supply",
+    "Landscape": "Landscape", "أعمال الزرع": "Planting", "أعمال حمام السباحة": "Swimming Pools", "Tent Works": "Tent Works",
+    "GYM & SPA Equipment": "Gym & Spa Equipment", "اعمال عزل رصاص لغرف الاشعة": "Lead Shielding for X-Ray Rooms", "اعمال متخصصة سفارات": "Embassy Specialist Works",
+    "أعمال الاكريليك واللافتات": "Acrylic & Signage", "أعمال اكسسوارات": "Accessories", "أعمال المتنوعة": "Other Works",
+    "إدارة مشروعات واستشارات عقارية": "Project managers & real-estate advisors", "مكاتب تصميم واستشاريين": "Design consultants",
+    "منشأة فردية": "Sole proprietorship", "شركة أشخاص (تضامن / توصية)": "Partnership", "شركة ذات مسؤولية محدودة": "LLC",
+    "شركة مساهمة": "Joint-stock company", "أخرى": "Other",
+    "القاهرة الكبرى": "Greater Cairo", "الإسكندرية والساحل الشمالي": "Alexandria & North Coast", "الدلتا": "Delta",
+    "مدن القناة وسيناء": "Canal cities & Sinai", "الصعيد": "Upper Egypt", "البحر الأحمر": "Red Sea", "كل الجمهورية": "All Egypt",
+    "أقل من مليون جنيه": "Under EGP 1M", "1 – 5 مليون": "EGP 1 – 5M", "5 – 20 مليون": "EGP 5 – 20M", "20 – 50 مليون": "EGP 20 – 50M", "أكثر من 50 مليون": "Over EGP 50M",
+    "القاهرة": "Cairo", "الجيزة": "Giza", "القليوبية": "Qalyubia", "الإسكندرية": "Alexandria", "البحيرة": "Beheira", "مطروح": "Matrouh",
+    "دمياط": "Damietta", "الدقهلية": "Dakahlia", "كفر الشيخ": "Kafr El Sheikh", "الغربية": "Gharbia", "المنوفية": "Monufia",
+    "الشرقية": "Sharqia", "بورسعيد": "Port Said", "الإسماعيلية": "Ismailia", "السويس": "Suez", "شمال سيناء": "North Sinai",
+    "جنوب سيناء": "South Sinai", "الفيوم": "Faiyum", "بني سويف": "Beni Suef", "المنيا": "Minya", "أسيوط": "Assiut", "سوهاج": "Sohag",
+    "قنا": "Qena", "الأقصر": "Luxor", "أسوان": "Aswan", "الوادي الجديد": "New Valley", "لا يوجد": "None",
+    "الجودة": "Quality", "السلامة والصحة المهنية": "Occupational Health & Safety", "البيئة": "Environment"
+  },
 
   MAX_FILE_MB: 10
 };
